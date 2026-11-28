@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Keep one layout preference for the two Lazygit diff renderers."""
+import fcntl
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+
+def current_layout(state):
+    try:
+        return state.read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        return "side-by-side"
+
+
+def toggle_layout(state):
+    with state.with_suffix(".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        new_layout = "single" if current_layout(state) == "side-by-side" else "side-by-side"
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=state.parent, delete=False
+        ) as temp:
+            staged = Path(temp.name)
+            try:
+                temp.write(new_layout + "\n")
+                temp.close()
+                staged.replace(state)
+            finally:
+                staged.unlink(missing_ok=True)
+
+
+def main(args):
+    git_dir = subprocess.check_output(
+        ["git", "rev-parse", "--absolute-git-dir"], text=True
+    ).removesuffix("\n")
+    state = Path(git_dir) / "lazygit-diff-layout-mode"
+    if args == ["toggle"]:
+        toggle_layout(state)
+        return
+
+    if len(args) < 4:
+        raise SystemExit("Usage: lazygit-diff-layout toggle | difft|omnidiff WIDTH CONTEXT COLOR_SCHEME")
+    renderer, width, context, color_scheme, *git_args = args
+    side_by_side = current_layout(state) == "side-by-side"
+    common = [f"--width={width}", f"--context={context}"]
+    if renderer == "difft":
+        display = "side-by-side-show-both" if side_by_side else "inline"
+        options = [f"--display={display}", f"--background={color_scheme}", "--color=always"]
+    elif renderer == "omnidiff":
+        layout = "side-by-side" if side_by_side else "stacked"
+        options = [f"--layout={layout}"]
+    else:
+        raise SystemExit(f"Unknown diff renderer: {renderer}")
+
+    os.execvp(renderer, [renderer, *options, *common, "--", *git_args])
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

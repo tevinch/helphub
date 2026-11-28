@@ -1,0 +1,15 @@
+git:
+  diffRenderers:
+    - name: Difftastic
+      type: extDiff
+      command: "lazygit-diff-layout difft {{width}} {{diffContext}} {{colorScheme}}"
+    - name: OmniDiff
+      type: extDiff
+      command: "lazygit-diff-layout omnidiff {{width}} {{diffContext}} {{colorScheme}}"
+
+customCommands:
+  - key: '<f8>'
+    context: global
+    command: 'lazygit-diff-layout toggle'
+    description: 'Toggle diff layout'
+    output: none
