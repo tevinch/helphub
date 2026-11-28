@@ -34,6 +34,21 @@ The executable prints the C function's results for `4` and `-1.5`.
 - Export `./ffi.json` so the consumer can resolve the manifest from the installed package. The linker resolves `./libnative_math.a` relative to that manifest. Keep both files in the package and pass the resolved manifest path on each executable build. The example uses `"private": true` so it can be packed and installed locally without publishing it. If you publish your own package to a registry, give it your own name and version and remove that setting. [FFI manifest fields](https://scriptc.dev/docs/ffi#manifest-fields)
 - Build and package an archive for the consumer's target. The sample's npm metadata limits installation to Linux ARM64 glibc. For another target, update that metadata and build a matching archive. The archive is linked at build time. On a compatible target system, the executable runs outside the project directory without Node.js or `node_modules`. It still uses the target system libraries, including glibc in this example. [FFI boundary rules](https://scriptc.dev/docs/ffi#boundary-rules-and-current-limits)
 
+## Combine package manifests with app bindings
+
+scriptc 0.4.17 reads one file from `--ffi`. For an app that imports from several packages, keep each format 1 manifest beside its own archive. Resolve the installed manifests from the consumer directory and combine them with any app-owned manifest. Build or install the archives before compiling the app.
+
+```sh
+one=$(node -p 'require.resolve("example-first/ffi.json")')
+two=$(node -p 'require.resolve("example-second/ffi.json")')
+node /path/to/merge-ffi.mjs "$one" "$two" ./native/ffi.json > combined-ffi.json
+scriptc build main.ts --ffi combined-ffi.json -o app
+```
+
+Replace the names and paths with your packages and app manifest. `merge-ffi.mjs` resolves each archive path against the manifest that declares it and keeps the first occurrence of each archive path and system library in input order. Give each binding a unique name and native symbol, and list archives that depend on other archives before the ones that provide their symbols when your linker requires that order. The combined file contains paths for the current build machine. Regenerate it after moving the build or reinstalling dependencies. This helper handles format 1 manifests. [Native FFI manifest fields](https://scriptc.dev/docs/ffi#manifest-fields)
+
+Run `bash verify.sh` from this directory with scriptc 0.4.17, Node.js and npm, `clang`, and `ar` on `PATH`. The script creates two npm tarballs and a consumer in a temporary directory. On macOS arm64 it printed `4 7 11` from the three native calls outside the project. It also rejected a duplicate binding and caught a missing archive at build time.
+
 ## Optional coffee
 
 If this saved you time, a coffee is welcome and entirely optional. The example is free to use.
