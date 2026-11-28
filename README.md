@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Nuxt UI search and form validation](examples/nuxt-ui-search-validation) | Keep a search input available while validating a selection in the same card. |
 | [Folders-first SilverBullet sidebar](examples/silverbullet-folders-first) | Browse folders and pages in the same order with arrow keys |
 | [Read your own Mastodon boosts in Go](examples/mastodon-own-boosts) | Find the original post when a boost was made in another client |
 | [TerriaMap static share links](examples/terria-static-share) | Share and restore a map view on a static host |
