@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Explicit CsvHelper export columns](examples/csvhelper-explicit-export) | Keep a fixed output schema when a source model gains properties. |
 | [Nuxt UI search and form validation](examples/nuxt-ui-search-validation) | Keep a search input available while validating a selection in the same card. |
 | [Folders-first SilverBullet sidebar](examples/silverbullet-folders-first) | Browse folders and pages in the same order with arrow keys |
 | [Read your own Mastodon boosts in Go](examples/mastodon-own-boosts) | Find the original post when a boost was made in another client |
