@@ -1,0 +1,41 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "width": 240,
+  "height": 100,
+  "data": {
+    "values": [
+      { "station": "East", "day": "Mon", "load": 3 },
+      { "station": "West", "day": "Mon", "load": 8 }
+    ]
+  },
+  "encoding": {
+    "x": { "field": "station", "type": "nominal" },
+    "y": { "field": "day", "type": "nominal" }
+  },
+  "layer": [
+    {
+      "name": "cells",
+      "mark": "rect",
+      "encoding": {
+        "color": { "field": "load", "type": "quantitative", "legend": null }
+      }
+    },
+    {
+      "name": "labels",
+      "mark": { "type": "text", "fontSize": 18 },
+      "encoding": {
+        "text": { "field": "load", "type": "quantitative" }
+      }
+    },
+    {
+      "name": "cellTargets",
+      "mark": { "type": "rect", "fill": "#000000", "fillOpacity": 0, "aria": false },
+      "encoding": {
+        "tooltip": [
+          { "field": "station", "type": "nominal" },
+          { "field": "load", "type": "quantitative", "title": "Load" }
+        ]
+      }
+    }
+  ]
+}
