@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Temporary Hugo site parameters](examples/hugo-temporary-params) | Set a debug flag or release version for one Hugo run while keeping the site environment. |
 | [Keep the whole newsletter in Pandoc](examples/pandoc-html-full-text) | Convert HTML to text without dropping paragraphs outside the main element. |
 | [Independent Lazygit diff layout](examples/lazygit-diff-layout) | Cycle diff renderers and toggle column layout with separate keys. |
 | [Explicit CsvHelper export columns](examples/csvhelper-explicit-export) | Keep a fixed output schema when a source model gains properties. |

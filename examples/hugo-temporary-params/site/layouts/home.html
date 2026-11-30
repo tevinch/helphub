@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><title>{{ site.Title }}</title></head>
+<body>
+  <p id="debug">{{ if site.Params.showTemplateInfo }}on{{ else }}off{{ end }}</p>
+  <p id="debug-type">{{ printf "%T" site.Params.showTemplateInfo }}</p>
+  <p id="version">{{ site.Params.version }}</p>
+  <p id="version-type">{{ printf "%T" site.Params.version }}</p>
+  <p id="production">{{ hugo.IsProduction }}</p>
+  <p id="footer">{{ site.Params.footer }}</p>
+  <p id="link-label">{{ site.Params.links.label }}</p>
+  <p id="inherited-environment">{{ os.Getenv "HUGO_ENVIRONMENT" }}</p>
+</body>
+</html>
