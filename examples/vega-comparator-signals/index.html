@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change sort priority in Vega</title>
+<style>
+  body { font: 1rem/1.5 system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; color: #17243b; }
+  h1 { line-height: 1.15; }
+  #controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  button { font: inherit; color: inherit; background: #edf2fc; border: 1px solid #718bb8; border-radius: 0.3rem; padding: 0.25rem 0.65rem; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #2c5bb0; outline-offset: 2px; }
+  #chart { overflow-x: auto; }
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/vega@6.4.0/build/vega.min.js"
+  integrity="sha384-VKdcJr3ZaBIJMbVcopTAI/JEuUkSY6qnwVu9iLuw0DnQ9gQ1JjsfZJhXFQAgNi43" crossorigin="anonymous"></script>
+<script defer src="chart.js"></script>
+<main>
+  <h1>Change sort priority in Vega</h1>
+  <p>Choose a field to move it to the front of the sort order. The other fields still break ties.</p>
+  <div id="controls" role="group" aria-label="Sort priority"></div>
+  <p id="sort-order" role="status" aria-label="Current sort order"></p>
+  <div id="chart"></div>
+</main>
+</html>
