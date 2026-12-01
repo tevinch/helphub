@@ -1,0 +1,27 @@
+import 'shared.just'
+mod checks 'checks.just'
+
+# Build the example.
+build:
+    @touch recipe-ran
+
+# Prepare inputs for the example.
+_prepare:
+    @touch recipe-ran
+
+# Remove the example cache.
+[private]
+clean-cache:
+    @touch recipe-ran
+
+alias compile := build
+alias _prep := _prepare
+
+[private]
+alias clear-cache := clean-cache
+
+# A root recipe with the same name as a recipe in checks.
+scan:
+    @touch recipe-ran
+
+alias scan-checks := checks::scan
