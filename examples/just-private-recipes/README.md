@@ -36,6 +36,8 @@ Imports appear alongside the root recipes. Submodule entries use `module::name`,
 
 Verified on Just 1.59.0 with an imported file, a submodule, and two recipes with the same name in different modules. Both listing from an unrelated directory with an absolute justfile path and looking up the printed alias names worked. The fixture would create a `recipe-ran` marker if any recipe body ran. Inspection left no marker. [Just recipe listings](https://github.com/casey/just/tree/1.59.0#listing-available-recipes)
 
+The `[private]` marker describes the entry's own name or attribute. The full listing also includes unmarked entries such as a public alias whose target is private or a recipe inside a private module. Those entries can be hidden in the standard list.
+
 ## Optional coffee
 
 If this saved you time, you’re welcome to buy me a coffee. It’s entirely optional.
