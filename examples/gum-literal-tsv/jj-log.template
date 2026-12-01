@@ -1,0 +1,3 @@
+"[" ++ change_id.short().escape_json()
+  ++ "," ++ description.first_line().escape_json()
+  ++ "]\n"
