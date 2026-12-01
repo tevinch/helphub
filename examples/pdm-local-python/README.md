@@ -4,6 +4,19 @@ If your CI image already provides Python, create the project virtual environment
 
 Use an absolute path to a virtualenv's Python that satisfies `[project].requires-python`. If the interpreter path is invalid or the version is incompatible, an ordinary PDM command can search for another interpreter. The launcher here checks the path and the version before starting PDM.
 
+## Disable automatic interpreter downloads in PDM 2.29.8+
+
+For projects that may use any compatible Python already installed, PDM 2.29.8 adds a setting that makes ordinary discovery fail when it cannot find a match.
+
+```sh
+pdm config python.auto_install false
+pdm use --first 3.13
+```
+
+For a single POSIX shell command, use `PDM_PYTHON_AUTO_INSTALL=false pdm use --first 3.13`. In a CI job, set `PDM_PYTHON_AUTO_INSTALL` to `false` in the job environment. With no compatible interpreter, `pdm use` exits with a no-match error. This setting controls the automatic download fallback during discovery. Explicit installation commands and project package downloads are separate.
+
+The launcher below is useful when you need to stick to one exact interpreter path or run PDM 2.29.7.
+
 ## Try the example
 
 From this directory, set `LOCAL_PYTHON` to an existing Python 3.12 executable. Use fresh directories for the two environments. The first holds PDM and the second holds the example project.
