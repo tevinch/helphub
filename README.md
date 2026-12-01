@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [HandBrake batches in timestamped sibling folders](examples/handbrake-batch-folders) | Encode a folder into a dated or timed sibling with the same MP4 preset. |
 | [Pass command-line settings to a Goose transaction](examples/goose-scenario-configuration) | Configure per-scenario requests from application flags without global state. |
 | [Apply a URL query default only when decoding](examples/zod-query-defaults) | Read a numeric pagination default while retaining explicit URL field omission. |
 | [Expand and collapse Mermaid flowchart groups](examples/mermaid-collapsible-flowchart) | Inspect large grouped flowcharts with keyboard and mouse controls. |
