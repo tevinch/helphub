@@ -1,0 +1,4 @@
+shared_models:
+  base_path: /srv/comfy-models
+  checkpoints: checkpoints
+  loras: loras
