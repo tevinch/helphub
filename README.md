@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Focus invalid SvelteKit remote form fields](examples/svelte-preflight) | Focus the first invalid field after asynchronous preflight. |
 | [Discover shared models in remote ComfyUI](examples/comfy-shared-models) | Put files on the server and verify the registered model directories. |
 | [Interactive labels in a Vega-Lite heatmap](examples/vega-lite-label-interaction) | Keep tooltips and cell selection available over text labels. |
 | [Temporary Hugo site parameters](examples/hugo-temporary-params) | Set a debug flag or release version for one Hugo run while keeping the site environment. |
