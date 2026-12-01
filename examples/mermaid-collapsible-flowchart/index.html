@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expand Mermaid flowchart groups</title>
+<style>
+  body { max-width: 66rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.5 system-ui, sans-serif; color: #182b37; }
+  h1 { line-height: 1.15; }
+  #controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  button { font: inherit; color: inherit; background: #f0f7f5; border: 1px solid #659988; border-radius: 0.3rem; padding: 0.35rem 0.7rem; cursor: pointer; }
+  button[aria-expanded="true"] { background: #d2ebe2; border-color: #357962; }
+  button:focus-visible { outline: 3px solid #155a9a; outline-offset: 2px; }
+  #map { overflow: auto; max-height: 68vh; padding: 1rem; border: 1px solid #b8cbc5; border-radius: 0.35rem; }
+  #map svg { display: block; max-width: none !important; width: auto; height: auto; }
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@12.4.0/dist/mermaid.min.js"
+  integrity="sha384-n1jHfucCtiftsu9hl/KCcarRUTI3jLj33rYUj5vXdu3PkUfNVZh6p9TcXnwiHLv/" crossorigin="anonymous"></script>
+<script defer src="flowchart.js"></script>
+<main>
+  <h1>Expand Mermaid flowchart groups</h1>
+  <p>Choose a site to expand or collapse its 24 nodes. The diagram keeps links between visible sites.</p>
+  <div id="controls" role="group" aria-label="Site details"></div>
+  <p id="summary" role="status">Loading the flowchart…</p>
+  <div id="map" tabindex="0" role="region" aria-label="Scrollable site flowchart"></div>
+</main>
+</html>
