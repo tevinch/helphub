@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Open a marimo table export in Excel](examples/marimo-excel) | Keep selected or filtered rows and open typed numeric and date cells in Excel. |
 | [List private Just recipes and aliases](examples/just-private-recipes) | Discover hidden recipes with descriptions and qualified alias targets. |
 | [Focus invalid SvelteKit remote form fields](examples/svelte-preflight) | Focus the first invalid field after asynchronous preflight. |
 | [Discover shared models in remote ComfyUI](examples/comfy-shared-models) | Put files on the server and verify the registered model directories. |
