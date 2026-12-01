@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Pass command-line settings to a Goose transaction](examples/goose-scenario-configuration) | Configure per-scenario requests from application flags without global state. |
 | [Apply a URL query default only when decoding](examples/zod-query-defaults) | Read a numeric pagination default while retaining explicit URL field omission. |
 | [Expand and collapse Mermaid flowchart groups](examples/mermaid-collapsible-flowchart) | Inspect large grouped flowcharts with keyboard and mouse controls. |
 | [Change six sort priorities in a Vega chart](examples/vega-comparator-signals) | Reorder the chart and its data from one set of sort keys. |
