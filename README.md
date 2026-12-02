@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [UI5 footer toolbars](examples/ui5-toolbar-footer) | Style regular and floating UI5 footers with native toolbar navigation and overflow. |
 | [Angular Material selection in one form-model write](examples/signal-forms-user-selection) | Set the selected ID and related fields together while keeping Signal Forms behavior. |
 | [marimo output ZIP download](examples/marimo-results-zip) | Download a generated notebook output tree with the native Files panel. |
 | [Gum tables with literal quotes](examples/gum-literal-tsv) | Keep quotes and complete rows when showing Jujutsu history or plain TSV. |

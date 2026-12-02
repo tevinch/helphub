@@ -1,0 +1,17 @@
+.ui5-footer {
+  min-inline-size: 0;
+  padding-inline: 0.5rem;
+  border-block-start: 1px solid var(--sapPageFooter_BorderColor);
+  background-color: var(--sapPageFooter_Background);
+}
+
+.ui5-footer--floating {
+  margin-inline: 0.75rem;
+  border-block-start: 0;
+  border-radius: var(--sapElement_BorderCornerRadius);
+  box-shadow: var(--sapContent_Shadow1);
+}
+
+.ui5-footer > ui5-toolbar {
+  border-block-end: 0;
+}

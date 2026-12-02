@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UI5 footer toolbars</title>
+    <script data-ui5-config type="application/json">{"defaultFontLoading": false}</script>
+  </head>
+  <body>
+    <main>
+      <h1>UI5 footer toolbars</h1>
+      <label for="theme">Theme</label>
+      <select id="theme">
+        <option value="sap_horizon">Morning Horizon</option>
+        <option value="sap_horizon_dark">Evening Horizon</option>
+      </select>
+      <section>
+        <h2>Footer</h2>
+        <footer class="ui5-footer" id="regular-footer">
+          <ui5-toolbar design="Transparent" accessible-name="Document actions"
+            overflow-button-accessible-name="More document actions">
+            <ui5-toolbar-button text="Save" design="Emphasized"></ui5-toolbar-button>
+            <ui5-toolbar-button text="Preview"></ui5-toolbar-button>
+            <ui5-toolbar-button text="Export as PDF"></ui5-toolbar-button>
+          </ui5-toolbar>
+        </footer>
+      </section>
+      <a href="#review">Continue to review</a>
+      <section id="review">
+        <h2>Floating footer</h2>
+        <footer class="ui5-footer ui5-footer--floating" id="floating-footer">
+          <ui5-toolbar design="Transparent" accessible-name="Review actions"
+            overflow-button-accessible-name="More review actions">
+            <ui5-toolbar-button text="Approve review" design="Emphasized"></ui5-toolbar-button>
+            <ui5-toolbar-button text="Request changes"></ui5-toolbar-button>
+            <ui5-toolbar-button text="Export review notes"></ui5-toolbar-button>
+          </ui5-toolbar>
+        </footer>
+      </section>
+      <output>Choose an action to see it here.</output>
+    </main>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

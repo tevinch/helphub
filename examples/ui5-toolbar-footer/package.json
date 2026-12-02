@@ -1,0 +1,16 @@
+{
+  "name": "ui5-toolbar-footer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "^20.19.0 || >=22.12.0" },
+  "scripts": {
+    "start": "vite --host 127.0.0.1",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@ui5/webcomponents": "2.29.0",
+    "@ui5/webcomponents-base": "2.29.0"
+  },
+  "devDependencies": { "vite": "8.4.0" }
+}
