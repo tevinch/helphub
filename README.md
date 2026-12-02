@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Read-only marimo transpose preview](examples/marimo-transposed-view) | Swap table axes in a notebook preview while keeping the source DataFrame and its dtypes. |
 | [React root-only route transitions](examples/react-root-view-transition) | Slide between long routes using only viewport-sized root captures in React 19.3.1. |
 | [Persistent Flet split panes](examples/flet-persistent-split) | Resize and update Flet panes while keeping the records list scrolled. |
 | [UI5 footer toolbars](examples/ui5-toolbar-footer) | Style regular and floating UI5 footers with native toolbar navigation and overflow. |
