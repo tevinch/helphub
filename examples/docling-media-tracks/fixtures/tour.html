@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Tour</title></head>
+<body>
+  <h1>Tour</h1>
+  <p>Before the video.</p>
+  <video controls src="tour.mp4" poster="tour.png">
+    <track kind="captions" src="fr.vtt" srclang="fr" label="French">
+    <track kind="captions" src="c.vtt" srclang="en" label="English" default>
+    <track kind="descriptions" src="d.vtt" srclang="en" label="Audio description">
+    <track kind="metadata" src="meta.vtt">
+    <p>Your browser does not support video. Read the <a href="tour-notes.html">tour notes</a>.</p>
+  </video>
+  <p>Between recordings.</p>
+  <audio controls>
+    <source src="station.mp3" type="audio/mpeg">
+    <track src="a.vtt" srclang="en" label="Station transcript">
+    <track kind="captions" src="https://example.invalid/missing.vtt" srclang="en">
+    Your browser does not support audio. Read the <a href="station-notes.html">station notes</a>.
+  </audio>
+  <p>After the audio.</p>
+  <p><strong>Keep</strong> this ordinary paragraph.</p>
+</body>
+</html>

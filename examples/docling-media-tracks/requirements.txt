@@ -1,0 +1,2 @@
+docling-slim[format-html]==2.156.0
+docling-core==2.109.0
