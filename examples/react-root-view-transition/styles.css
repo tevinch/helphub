@@ -1,0 +1,55 @@
+:root {
+  color: #202a35;
+  background-color: #f8fafc;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+body { margin: 0; }
+
+nav {
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  gap: 1.25rem;
+  padding: 1rem max(1rem, calc((100% - 42rem) / 2));
+  background: #fff;
+  border-block-end: 1px solid #d7dee7;
+}
+
+nav a { color: #195790; }
+nav a[aria-current="page"] { font-weight: 700; }
+
+main {
+  max-inline-size: 42rem;
+  margin-inline: auto;
+  padding: 1rem;
+}
+
+main li {
+  min-block-size: 25rem;
+  border-block-end: 1px solid #d7dee7;
+}
+
+main[data-route="/archive"] { background-color: #f2f2e8; }
+
+::view-transition-old(root) {
+  animation: 360ms ease-in-out both root-out;
+}
+
+::view-transition-new(root) {
+  animation: 360ms ease-in-out both root-in;
+}
+
+@keyframes root-out {
+  to { transform: translateX(-100%); }
+}
+
+@keyframes root-in {
+  from { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+}

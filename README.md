@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [React root-only route transitions](examples/react-root-view-transition) | Slide between long routes using only viewport-sized root captures in React 19.3.1. |
 | [Persistent Flet split panes](examples/flet-persistent-split) | Resize and update Flet panes while keeping the records list scrolled. |
 | [UI5 footer toolbars](examples/ui5-toolbar-footer) | Style regular and floating UI5 footers with native toolbar navigation and overflow. |
 | [Angular Material selection in one form-model write](examples/signal-forms-user-selection) | Set the selected ID and related fields together while keeping Signal Forms behavior. |
