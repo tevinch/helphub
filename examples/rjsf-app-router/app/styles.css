@@ -1,0 +1,43 @@
+:root {
+  color: #212832;
+  background: #f4f6f8;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+body { margin: 0; }
+
+main {
+  inline-size: min(32rem, 100% - 2rem);
+  margin: 2rem auto;
+}
+
+section {
+  margin-block: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #d5dce4;
+  border-radius: 0.45rem;
+  background: #fff;
+}
+
+h2 { margin-block-start: 0; }
+
+fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+label { display: block; }
+
+input, button { font: inherit; }
+
+input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 0.3rem;
+}
+
+button { margin-block-start: 0.75rem; }
+
+[aria-invalid="true"], .error-detail { color: #9a251f; }
