@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Name faces in a build123d STEP solid](examples/build123d-step-face-labels) | Preserve selected face labels on the exported STEP entities. |
 | [Keep WebVTT cues with HTML media in Docling](examples/docling-media-tracks) | Place local captions and descriptions alongside their corresponding media. |
 | [Stream an MLflow trace search to JSON Lines](examples/mlflow-jsonl-traces) | Follow continuation tokens and write each trace as it arrives. |
 | [Keep lettered lists literal when pasting into Tiptap](examples/tiptap-decimal-paste) | Restrict plain-text list conversion to decimal markers while preserving formatted paste. |
