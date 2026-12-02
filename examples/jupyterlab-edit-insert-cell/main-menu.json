@@ -1,0 +1,13 @@
+{
+  "menus": [
+    {
+      "id": "jp-mainmenu-edit",
+      "items": [
+        {
+          "command": "notebook:insert-cell-below",
+          "rank": 5.5
+        }
+      ]
+    }
+  ]
+}
