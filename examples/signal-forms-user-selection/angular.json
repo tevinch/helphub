@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "cli": {
+    "analytics": false,
+    "cache": { "enabled": false }
+  },
+  "projects": {
+    "user-selection": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "index": "src/index.html",
+            "outputPath": "dist/user-selection",
+            "tsConfig": "tsconfig.json",
+            "styles": ["@angular/material/prebuilt-themes/azure-blue.css", "src/styles.css"],
+            "optimization": { "styles": { "minify": true, "inlineCritical": false }, "fonts": false }
+          }
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": { "buildTarget": "user-selection:build" }
+        }
+      }
+    }
+  }
+}

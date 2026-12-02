@@ -1,0 +1,35 @@
+<main>
+  <h1>Assign a catalog reviewer</h1>
+  <form [formRoot]="picker">
+    <mat-form-field appearance="outline">
+      <mat-label>Assignee</mat-label>
+      <mat-select [formField]="picker.userId">
+        @for (user of users; track user.id) {
+          <mat-option [value]="user.id">{{ user.name }}</mat-option>
+        }
+      </mat-select>
+      @if (picker.userId().getError('required'); as error) {
+        <mat-error>{{ error.message }}</mat-error>
+      }
+    </mat-form-field>
+    <div class="actions">
+      <button type="submit">Save assignment</button>
+      <button type="button" (click)="locked.set(!locked())">
+        {{ locked() ? 'Enable picker' : 'Disable picker' }}
+      </button>
+      <button type="button" (click)="picker.userId().reset(null)">Reset picker</button>
+      <button type="button" (click)="chooseUser('u-29')">Load Robin from the model</button>
+    </div>
+  </form>
+  <section aria-label="Form state">
+    <h2>Current assignment</h2>
+    <pre id="assignment">{{ assignment() | json }}</pre>
+    <h2>Submitted assignment</h2>
+    <pre id="submitted">{{ submitted() | json }}</pre>
+    <details>
+      <summary>Field state and write history</summary>
+      <pre id="field-state">{{ fieldState() | json }}</pre>
+      <pre id="writes">{{ writes() | json }}</pre>
+    </details>
+  </section>
+</main>

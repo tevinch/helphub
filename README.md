@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Angular Material selection in one form-model write](examples/signal-forms-user-selection) | Set the selected ID and related fields together while keeping Signal Forms behavior. |
 | [marimo output ZIP download](examples/marimo-results-zip) | Download a generated notebook output tree with the native Files panel. |
 | [Gum tables with literal quotes](examples/gum-literal-tsv) | Keep quotes and complete rows when showing Jujutsu history or plain TSV. |
 | [HandBrake batches in timestamped sibling folders](examples/handbrake-batch-folders) | Encode a folder into a dated or timed sibling with the same MP4 preset. |
