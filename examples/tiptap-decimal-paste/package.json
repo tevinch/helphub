@@ -1,0 +1,23 @@
+{
+  "name": "tiptap-decimal-paste",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4187 --strictPort",
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "@tiptap/core": "3.35.1",
+    "@tiptap/extension-list": "3.35.1",
+    "@tiptap/markdown": "3.35.1",
+    "@tiptap/pm": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1"
+  },
+  "devDependencies": {
+    "commonmark": "0.31.2",
+    "playwright-core": "1.65.2",
+    "vite": "8.4.1"
+  }
+}

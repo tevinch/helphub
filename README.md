@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Keep lettered lists literal when pasting into Tiptap](examples/tiptap-decimal-paste) | Restrict plain-text list conversion to decimal markers while preserving formatted paste. |
 | [Add Insert Cell Below to the JupyterLab Edit menu](examples/jupyterlab-edit-insert-cell) | Place the existing command between the clipboard actions and Delete Cell. |
 | [Resize React Flow groups when the root changes](examples/react-flow-group-layout) | Recompute group sizes and parent-relative positions on each root change. |
 | [Lazygit click-to-resolve with VS Code](examples/lazygit-merge-editor) | Open the external merge editor from Lazygit and accept different sides of two conflict blocks. |

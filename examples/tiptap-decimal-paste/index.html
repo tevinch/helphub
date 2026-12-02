@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Decimal-only list paste in Tiptap</title>
+    <style>
+      body { font: 1rem/1.5 system-ui, sans-serif; max-width: 44rem; padding: 1.5rem; margin: auto; }
+      .tiptap, pre { border: 1px solid #707070; border-radius: 6px; padding: 1rem; }
+      .tiptap:focus-visible { outline: 2px solid #285ec8; }
+      pre { overflow: auto; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>Decimal-only list paste in Tiptap</h1>
+    <p>Paste plain text with list markers into the empty paragraph.</p>
+    <div id="editor"></div>
+    <h2>Markdown output</h2>
+    <pre id="markdown"></pre>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
