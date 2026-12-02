@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Resize React Flow groups when the root changes](examples/react-flow-group-layout) | Recompute group sizes and parent-relative positions on each root change. |
 | [Lazygit click-to-resolve with VS Code](examples/lazygit-merge-editor) | Open the external merge editor from Lazygit and accept different sides of two conflict blocks. |
 | [RJSF in Next.js App Router](examples/rjsf-app-router) | Render stable RJSF forms on the server and hydrate their widgets and validation in the browser. |
 | [Read-only marimo transpose preview](examples/marimo-transposed-view) | Swap table axes in a notebook preview while keeping the source DataFrame and its dtypes. |

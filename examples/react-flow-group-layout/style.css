@@ -1,0 +1,43 @@
+body {
+  margin: 0;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #172131;
+  background: #f7f8fa;
+}
+
+main {
+  max-width: 980px;
+  margin: 36px auto;
+  padding: 0 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+p {
+  margin: 6px 0 16px;
+}
+
+.flow {
+  height: min(65vh, 510px);
+  min-height: 320px;
+  overflow: hidden;
+  border: 1px solid #cfd7e3;
+  border-radius: 12px;
+  background: white;
+}
+
+.flow .react-flow__node-group {
+  border: 1px solid #9fb7d1;
+  background: #eef5ff;
+}
+
+.flow .react-flow__node-default {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-color: #5f7390;
+  color: #172131;
+}
