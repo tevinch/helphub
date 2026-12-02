@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Lazygit click-to-resolve with VS Code](examples/lazygit-merge-editor) | Open the external merge editor from Lazygit and accept different sides of two conflict blocks. |
 | [RJSF in Next.js App Router](examples/rjsf-app-router) | Render stable RJSF forms on the server and hydrate their widgets and validation in the browser. |
 | [Read-only marimo transpose preview](examples/marimo-transposed-view) | Swap table axes in a notebook preview while keeping the source DataFrame and its dtypes. |
 | [React root-only route transitions](examples/react-root-view-transition) | Slide between long routes using only viewport-sized root captures in React 19.3.1. |
