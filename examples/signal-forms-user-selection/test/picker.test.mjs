@@ -50,7 +50,7 @@ async function visit(t) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   assert.equal((await page.goto(url)).status(), 200);
-  const picker = page.getByRole('combobox', { name: /Assignee/ });
+  const picker = page.locator('form').getByRole('combobox', { name: /Assignee/ });
   await picker.waitFor();
   return { page, picker, errors };
 }
@@ -135,5 +135,79 @@ test('a Material selection makes one complete write and preserves the native for
   await choose(picker, page, 'Avery Kim');
   await waitForWriteCount(page, 6);
   assert.deepEqual(await read(page, 'writes'), [avery, robin, avery, blank, robin, avery]);
+  assert.deepEqual(errors, []);
+});
+
+test('async options write the selected record to its stable row and survive fresh results', async t => {
+  const { page, errors } = await visit(t);
+  const second = page.getByRole('region', { name: 'Second post' });
+  await second.waitFor({ timeout: 1500 });
+  const search = second.getByRole('searchbox', { name: 'Search assignees' });
+  const picker = second.getByRole('combobox', { name: /Assignee/ });
+  const searchFor = async (query, name) => {
+    await search.fill(query);
+    await second.getByText(`Results for "${query}"`, { exact: true }).waitFor();
+    await choose(picker, page, name);
+  };
+  await searchFor('Avery', 'Avery Kim');
+  await page.waitForFunction(() => JSON.parse(document.querySelector('#post-writes').textContent).length === 1);
+  let posts = await read(page, 'posts');
+  assert.equal(posts[0].assignee, null);
+  assert.deepEqual(posts[1].assignee, { id: 'u-14', name: 'Avery Kim', role: 'Editor' });
+  await search.fill('Robin');
+  await second.getByText('Results for "Robin"', { exact: true }).waitFor();
+  assert.match(await picker.innerText(), /Avery Kim/);
+  assert.deepEqual(await read(page, 'posts'), posts);
+  await choose(picker, page, 'Robin Ng');
+  const retainedPicker = await picker.elementHandle();
+  await page.getByRole('button', { name: 'Remove first post' }).click();
+  await page.getByRole('region', { name: 'First post' }).waitFor({ state: 'detached' });
+  assert.equal(await picker.evaluate((current, previous) => current === previous, retainedPicker), true);
+  await retainedPicker.dispose();
+  assert.match(await picker.innerText(), /Robin Ng/);
+  await searchFor('Avery', 'Avery Kim');
+  await page.waitForFunction(() => JSON.parse(document.querySelector('#post-writes').textContent).length === 3);
+  posts = await read(page, 'posts');
+  assert.equal(posts.length, 1);
+  assert.equal(posts[0].id, 'second');
+  assert.deepEqual(posts[0].assignee, { id: 'u-14', name: 'Avery Kim', role: 'Editor' });
+  assert.deepEqual((await read(page, 'post-writes')).map(write => [write.id, write.assignee.id]), [
+    ['second', 'u-14'], ['second', 'u-29'], ['second', 'u-14'],
+  ]);
+  assert.deepEqual(errors, []);
+});
+
+test('Material Datepicker syncs with a date-only model and retains native field state', async t => {
+  const { page, errors } = await visit(t);
+  const section = page.getByRole('region', { name: 'Review deadline' });
+  await section.waitFor({ timeout: 1500 });
+  const input = section.getByRole('textbox', { name: 'Review date' });
+  const toggle = section.getByRole('button', { name: 'Open calendar' });
+  assert.deepEqual(await read(page, 'date-state'), { invalid: true, touched: false, dirty: false, disabled: false });
+  await input.focus();
+  await input.press('Tab');
+  await section.getByText('Choose a review date.', { exact: true }).waitFor();
+  assert.equal((await read(page, 'date-state')).touched, true);
+  await toggle.click();
+  await page.getByRole('button', { name: 'December 15, 2026', exact: true }).click();
+  assert.equal(await read(page, 'date-value'), '2026-12-15');
+  assert.deepEqual(await read(page, 'date-writes'), ['2026-12-15']);
+  assert.deepEqual(await read(page, 'date-state'), { invalid: false, touched: true, dirty: true, disabled: false });
+  await section.getByRole('button', { name: 'Disable date picker' }).click();
+  await section.getByRole('button', { name: 'Enable date picker' }).waitFor();
+  await page.locator('review-date input:disabled').waitFor();
+  await page.locator('review-date mat-datepicker-toggle button:disabled').waitFor();
+  assert.equal(await input.isDisabled(), true);
+  assert.equal(await toggle.isDisabled(), true);
+  assert.deepEqual(await read(page, 'date-writes'), ['2026-12-15']);
+  await section.getByRole('button', { name: 'Enable date picker' }).click();
+  await section.getByRole('button', { name: 'Load Dec 19 from model' }).click();
+  await page.waitForFunction(() => document.querySelector('review-date input').value === '12/19/2026');
+  assert.equal(await input.inputValue(), '12/19/2026');
+  assert.deepEqual(await read(page, 'date-writes'), ['2026-12-15']);
+  await toggle.click();
+  await page.getByRole('button', { name: 'December 17, 2026', exact: true }).click();
+  assert.equal(await read(page, 'date-value'), '2026-12-17');
+  assert.deepEqual(await read(page, 'date-writes'), ['2026-12-15', '2026-12-17']);
   assert.deepEqual(errors, []);
 });

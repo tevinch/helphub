@@ -32,4 +32,15 @@
       <pre id="writes">{{ writes() | json }}</pre>
     </details>
   </section>
+  <section aria-label="Post assignments">
+    <h2>Assign users to posts</h2>
+    @for (post of posts(); track post.id) {
+      <fetched-assignee [post]="post" (selected)="selectForPost(post.id, $event)"></fetched-assignee>
+    }
+    <button type="button" (click)="removeFirstPost()">Remove first post</button>
+    <pre id="posts">{{ posts() | json }}</pre>
+    <pre id="post-writes">{{ postWrites() | json }}</pre>
+  </section>
+
+  <review-date></review-date>
 </main>

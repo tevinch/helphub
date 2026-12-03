@@ -4,6 +4,8 @@ import { disabled, form, FormField, FormRoot, required } from '@angular/forms/si
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { bootstrapApplication } from '@angular/platform-browser';
+import { FetchedAssignee, type Post, type User } from './fetched-assignee';
+import { ReviewDate } from './review-date';
 
 const users = [
   { id: 'u-14', name: 'Avery Kim', role: 'Editor' },
@@ -19,11 +21,25 @@ interface Assignment {
 
 @Component({
   selector: 'app-root',
-  imports: [FormField, FormRoot, JsonPipe, MatFormFieldModule, MatSelectModule],
+  imports: [FetchedAssignee, FormField, FormRoot, JsonPipe, MatFormFieldModule, MatSelectModule, ReviewDate],
   templateUrl: 'picker.html',
 })
 class App {
   protected readonly users = users;
+  protected readonly posts = signal<Post[]>([
+    { id: 'first', title: 'First post', assignee: null },
+    { id: 'second', title: 'Second post', assignee: null },
+  ]);
+  protected readonly postWrites = signal<Array<{ id: string; assignee: User | null }>>([]);
+
+  protected selectForPost(id: string, assignee: User | null): void {
+    this.posts.update(posts => posts.map(post => post.id === id ? { ...post, assignee } : post));
+    this.postWrites.update(writes => [...writes, { id, assignee }]);
+  }
+
+  protected removeFirstPost(): void {
+    this.posts.update(posts => posts.filter(post => post.id !== 'first'));
+  }
   protected readonly assignment = signal<Assignment>({
     userId: null,
     userName: '',
