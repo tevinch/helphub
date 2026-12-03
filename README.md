@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Import a CSV as an editable draw.io table](examples/drawio-csv-table) | Bring a parts list into a drawing as native cells you can edit and extend. |
 | [Group shortcuts for Just](examples/just-group-alias) | Use short group names while keeping the native recipe listing, descriptions, and aliases. |
 | [Generate role-specific CV fixtures with Faker](examples/faker-role-skills) | Generate reproducible synthetic CVs for search tests with a role-to-skills catalog. |
 | [Fill Word report bookmarks with python-docx](examples/python-docx-bookmarks) | Create, find, and refill plain-text placeholders while keeping their bookmarks. |
