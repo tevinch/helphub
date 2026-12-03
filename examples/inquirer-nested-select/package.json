@@ -1,0 +1,16 @@
+{
+  "name": "inquirer-nested-select-example",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^20.17.0 || ^22.13.0 || >=23.5.0"
+  },
+  "scripts": {
+    "start": "node demo.mjs"
+  },
+  "dependencies": {
+    "@inquirer/core": "12.1.1",
+    "@inquirer/select": "5.3.1"
+  }
+}
