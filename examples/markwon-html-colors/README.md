@@ -39,6 +39,12 @@ Both instances of `RED` render in red. Other heading text stays purple. Other bo
 
 If you already have separate plugins, adapt your theme factories to return the markers shown in `ThemeForegroundPlugin` and keep the HTML handler's call to `setSpan()` at its default priority. Replace your original theme foreground spans so only the new fallback spans provide the theme color. Leave your other style spans and HTML settings in place.
 
+### Changing a span your theme already added
+
+The sample's markers are plain objects. The theme adds one drawable `ForegroundColorSpan` per marker in `afterRender`. In a theme that already emits foreground spans, calling Markwon's `SpannableBuilder.setSpan()` again queues another entry. [Markwon 4.6.2 builder source](https://github.com/noties/Markwon/blob/v4.6.2/markwon-core/src/main/java/io/noties/markwon/SpannableBuilder.java#L137-L146)
+
+To update existing spans, work on the Android builder returned by `spannableStringBuilder()`. Capture each theme span's object, range, and flags. Remove it by passing that same object to `removeSpan()`, then attach it over the same range with `(flags & ~Spanned.SPAN_PRIORITY) | (1 << Spanned.SPAN_PRIORITY_SHIFT)`. This sets the priority to 1 and preserves the other flag bits. Leave the explicit HTML color at its original priority. To carry the edited copy into the rendered result, clear Markwon's builder and append the copy. [Markwon's copy and append implementation](https://github.com/noties/Markwon/blob/v4.6.2/markwon-core/src/main/java/io/noties/markwon/SpannableBuilder.java#L302-L376) · [Android builder removal](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-13.0.0_r1/core/java/android/text/SpannableStringBuilder.java#L786-L805) · [Android span flags](https://developer.android.com/reference/android/text/Spanned#SPAN_PRIORITY)
+
 ## Run the checks
 
 From this directory, run with JDK 21 and Gradle 9.6.1.

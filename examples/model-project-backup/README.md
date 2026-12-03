@@ -20,7 +20,7 @@ If the editor already reported a failed save, capture any unsaved work before sw
 
 A browser test exercised these steps with two disposable projects in the hosted editor, using version 8.9.4. A JSON export and import preserved both populated diagram types. Cancelling deletion kept both projects. Confirming deletion removed the archived project, and the current project reopened with its original class and a new project name after another save and reload.
 
-The official project guide covers import and export. The editor change under review adds a quicker way to reach the storage controls. [Project guide](https://besser.readthedocs.io/projects/besser-web-modeling-editor/en/stable/user-guide/projects.html) · [Editor change](https://github.com/BESSER-PEARL/BESSER-Web-Modeling-Editor/pull/298)
+In the hosted editor, **Free up space** in the quota warning opens the **Free up browser storage** dialog. Export and check any project you want to keep before selecting its local copy for deletion. The official project guide covers import and export. [Project guide](https://besser.readthedocs.io/projects/besser-web-modeling-editor/en/stable/user-guide/projects.html) · [Storage dialog change](https://github.com/BESSER-PEARL/BESSER-Web-Modeling-Editor/pull/298)
 
 ## Optional coffee
 
