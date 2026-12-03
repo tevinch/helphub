@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Add a dynamic custom-font watermark in Stirling PDF](examples/stirling-font-watermark) | Render a new label per document and apply it through the image watermark endpoint. |
 | [Arrow-key navigation for nested Inquirer menus](examples/inquirer-nested-select) | Open folders with Right and return to the highlighted parent row with Left. |
 | [Name faces in a build123d STEP solid](examples/build123d-step-face-labels) | Preserve selected face labels on the exported STEP entities. |
 | [Keep WebVTT cues with HTML media in Docling](examples/docling-media-tracks) | Place local captions and descriptions alongside their corresponding media. |
