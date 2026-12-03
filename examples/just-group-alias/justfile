@@ -1,0 +1,30 @@
+[positional-arguments]
+@ls group="":
+    python3 {{quote(justfile_directory() / "list-groups.py")}} {{quote(just_executable())}} {{quote(justfile())}} "$1"
+
+# Print the NAS wake command as an example.
+[group('synology')]
+send-wol-signal:
+    @printf '%s\n' 'wakeonlan <NAS_MAC_ADDRESS>'
+
+alias wake-nas := send-wol-signal
+
+[group('github-cli')]
+pr-list:
+    @printf '%s\n' 'gh pr list'
+
+[group('oh-my-posh')]
+prompt-preview:
+    @printf '%s\n' 'oh-my-posh debug'
+
+[group('synology')]
+[group('github-cli')]
+show-config:
+    @printf '%s\n' 'Shared configuration'
+
+docs:
+    @printf '%s\n' 'Project docs'
+
+[group('synology')]
+_scratch:
+    @printf '%s\n' 'Internal helper'

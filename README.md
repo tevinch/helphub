@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Group shortcuts for Just](examples/just-group-alias) | Use short group names while keeping the native recipe listing, descriptions, and aliases. |
 | [Generate role-specific CV fixtures with Faker](examples/faker-role-skills) | Generate reproducible synthetic CVs for search tests with a role-to-skills catalog. |
 | [Fill Word report bookmarks with python-docx](examples/python-docx-bookmarks) | Create, find, and refill plain-text placeholders while keeping their bookmarks. |
 | [Add a dynamic custom-font watermark in Stirling PDF](examples/stirling-font-watermark) | Render a new label per document and apply it through the image watermark endpoint. |
