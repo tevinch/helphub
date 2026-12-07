@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Edit Veusz plot labels in Inkscape](examples/veusz-editable-svg-text) | Export a page with editable text that can grow when the label or font changes. |
 | [Inline PlantUML diagrams on one page](examples/plantuml-inline-svg-ids) | Keep IDs and references distinct when the same figure appears twice. |
 | [Combine script URLs from Pandoc defaults](examples/pandoc-defaults-script-list) | Keep scripts in profile order and preserve ordinary variable overrides. |
 | [View source with the project tab width in bat](examples/bat-editorconfig-tabs) | Resolve EditorConfig for one file and keep aligned columns in the terminal. |
