@@ -47,6 +47,24 @@ python3 place_extras.py extras.json /absolute/path/to/roms --apply
 
 The default prints a JSON plan and changes no files or directories. Every game folder must already exist. Sources must stay inside the manifest's directory; destination paths must stay inside the specified output root. Internal symlinks are followed when resolving the printed plan; redirects outside that root are refused. Review the resolved source and target paths before applying. The helper checks the entire manifest before copying. It compares existing files in bounded chunks, skips identical bytes, refuses different existing files and duplicate targets, and creates new files exclusively. It does not delete files, apply patches, or scan a collection to infer matches. Keep the source and output folders unchanged by other processes during a run. Filesystem failures after copying starts can leave earlier successful copies in place; rerunning safely skips those identical files.
 
+## Hardlink a DAT-listed add-on to its base game
+
+For loose files on the same filesystem, Igir can create the base-game links itself. Use `link test --link-mode hardlink` with your base DAT, your usual selection options, and `--dir-game-subdir always`. The archive creation commands belong to a separate copy or move workflow. [Igir link command](https://igir.io/commands/#link)
+
+A separate DLC or update DAT can identify the add-on by checksum. When it omits the parent-game relationship, record the exact platform and base-game folder you have independently confirmed. If that relationship is unknown, leave the add-on unassigned. The following shell example selects one loose input from the separate DAT and writes its link directly into the chosen game's `dlc/` folder. Substitute your own paths and the actual game directory that Igir created.
+
+```sh
+GAME_DIR="/collection/roms/psx/Atlas Example (USA)"
+test -d "$GAME_DIR" &&
+  igir link test --link-mode hardlink --dat "/catalog/playstation-dlc.dat" \
+    --input "/originals/Bonus chapter.txt" --output "$GAME_DIR/dlc" \
+    --dir-game-subdir never
+```
+
+Use `"$GAME_DIR/update"` for an explicitly mapped update. Keep the extras exclusions below on later base-game clean runs. A hardlink is a second name for the same file. Writing through either name changes the same data. Keep both source and output on one filesystem. For a loose file, the destination filename comes from the matched DAT entry. Check the two paths with `os.path.samefile` if an output already existed. Even an identical independent copy can pass a checksum check and still occupy separate space.
+
+In a text-only check with Igir 5.8.1, two base games were linked under `psx/`. A DLC DAT held two independent entries. Passing one matching file and one chosen game directory produced just that game's `dlc/Bonus chapter.txt`. Its device and inode matched the source, and repeating the command kept the same link. The other game and the unmapped add-on stayed separate. [Igir release](https://github.com/emmercm/igir/releases/tag/v5.8.1)
+
 ## Keep extras through another clean
 
 Keep your current DATs, inputs, filters, preferences and `--overwrite-invalid`. Add `--dir-game-subdir always` and cleaning exclusions for the extra directories. This is an additive change to your existing command, not a replacement for your selection settings.
