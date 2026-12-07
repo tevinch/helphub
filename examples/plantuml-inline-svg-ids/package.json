@@ -1,0 +1,13 @@
+{
+  "name": "plantuml-inline-svg-ids",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node check.mjs"
+  },
+  "dependencies": {
+    "svgo": "4.1.0",
+    "css-tree": "3.2.1"
+  }
+}
