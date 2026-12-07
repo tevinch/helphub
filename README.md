@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Combine script URLs from Pandoc defaults](examples/pandoc-defaults-script-list) | Keep scripts in profile order and preserve ordinary variable overrides. |
 | [View source with the project tab width in bat](examples/bat-editorconfig-tabs) | Resolve EditorConfig for one file and keep aligned columns in the terminal. |
 | [Import a CSV as an editable draw.io table](examples/drawio-csv-table) | Bring a parts list into a drawing as native cells you can edit and extend. |
 | [Group shortcuts for Just](examples/just-group-alias) | Use short group names while keeping the native recipe listing, descriptions, and aliases. |
