@@ -23,7 +23,7 @@ The script uses the installed Veusz exporter with `svgtextastext=True`. Plot pat
 
 ## What changes in Inkscape
 
-With Veusz 4.2.1 and Inkscape 1.4.4, the example label started at 51.5 px wide. These measurements come from separate edits to the same starting label, saved and reopened in Inkscape. The final images matched the same edits made after removing the attribute by hand.
+With Veusz 4.2.1 and Inkscape 1.4.4, the example label started at 51.5 px wide. These measurements come from separate edits to the same starting label, saved and reopened in Inkscape. The rendered labels matched a reference export with only that label’s fixed width removed. The checks used the Inkscape command line and its UPPERCASE text extension.
 
 | Edit to “Trial iii” | Ordinary editable export | This command |
 | --- | ---: | ---: |
