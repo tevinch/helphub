@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Mantine external SVG themes](examples/mantine-external-svg-theme) | Let external SVG illustrations follow the app color scheme |
 | [Current-commit workflow status](examples/current-commit-workflows) | Wait for current-branch workflows and return their aggregate result |
 | [Textual numeric alignment](examples/textual-numeric-alignment) | Right-align numeric cells while keeping text labels left-aligned |
 | [Jump immediately when zi has one match](examples/zoxide-single-match) | Enter the sole matching directory and keep the picker for multiple matches. |
