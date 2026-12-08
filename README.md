@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Current-commit workflow status](examples/current-commit-workflows) | Wait for current-branch workflows and return their aggregate result |
 | [Textual numeric alignment](examples/textual-numeric-alignment) | Right-align numeric cells while keeping text labels left-aligned |
 | [Jump immediately when zi has one match](examples/zoxide-single-match) | Enter the sole matching directory and keep the picker for multiple matches. |
 | [Edit Veusz plot labels in Inkscape](examples/veusz-editable-svg-text) | Export a page with editable text that can grow when the label or font changes. |
