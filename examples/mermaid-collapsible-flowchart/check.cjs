@@ -77,6 +77,12 @@ async function observe(page) {
 }
 
 async function assertDiagram(page, expanded) {
+  const sizing = await page.locator('#map svg').evaluate(svg => ({
+    width: svg.getBoundingClientRect().width, height: svg.getBoundingClientRect().height,
+    viewWidth: svg.viewBox.baseVal.width, viewHeight: svg.viewBox.baseVal.height,
+  }));
+  assert.ok(Math.abs(sizing.width - sizing.viewWidth) < 1, 'SVG uses natural width');
+  assert.ok(Math.abs(sizing.height - sizing.viewHeight) < 1, 'SVG uses natural height');
   const { labels, edges } = await observe(page);
   const expected = ['Distribution hub'];
   for (const name of siteNames) {
@@ -166,6 +172,13 @@ async function main() {
     assert.ok(response.ok());
     await page.locator('#map svg').waitFor();
     await assertDiagram(page, []);
+    const sizing = await page.locator('#map svg').evaluate(svg => ({
+      width: svg.getBoundingClientRect().width, height: svg.getBoundingClientRect().height,
+      viewWidth: svg.viewBox.baseVal.width, viewHeight: svg.viewBox.baseVal.height,
+    }));
+    console.log('Collapsed sizing:', sizing);
+    assert.ok(Math.abs(sizing.width - sizing.viewWidth) < 1, 'collapsed SVG uses natural width');
+    assert.ok(Math.abs(sizing.height - sizing.viewHeight) < 1, 'collapsed SVG uses natural height');
 
     await activate(page, 'North', 'click', ['North']);
     await activate(page, 'South', 'Enter', ['North', 'South']);

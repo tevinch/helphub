@@ -59,6 +59,9 @@ function refresh() {
 
     const image = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;
     if (image.localName !== 'svg') throw new Error('Mermaid did not produce an SVG');
+    const { width, height } = image.viewBox.baseVal;
+    image.setAttribute('width', String(width));
+    image.setAttribute('height', String(height));
     diagram.replaceChildren(document.importNode(image, true));
 
     for (const button of controls.querySelectorAll('button')) {

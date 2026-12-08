@@ -18,6 +18,8 @@ Give every subgraph an explicit ID, and write the crossing edges using the actua
 
 In [flowchart.js](flowchart.js), the buttons stay outside the SVG and update `aria-expanded` after the current view renders. `mermaid.render()` gets a distinct SVG ID per render. If another button changes the graph during a render, the newest requested view is applied. The buttons work with Mermaid's strict security mode. [Render API](https://mermaid.js.org/config/usage.html#api-usage) · [Security level](https://mermaid.js.org/config/usage.html#securitylevel)
 
+The example sizes each SVG from its `viewBox` so the collapsed overview stays at its natural size. Larger expanded graphs scroll inside the map region. Removing Mermaid’s `max-width` alone leaves its `width="100%"` in effect and can stretch a small overview.
+
 Every render still includes the full original graph text. The collapsed form limits what the layout shows. For source over your host's text or edge limit, generate smaller inputs for an overview and individual group views before calling Mermaid. [Text limit](https://mermaid.js.org/config/schema-docs/config-properties-maxtextsize.html) · [Edge limit](https://mermaid.js.org/config/schema-docs/config-properties-maxedges.html)
 
 ## Check the example
@@ -29,7 +31,7 @@ npm install --prefix .check --no-save --package-lock=false playwright@1.65.1
 PLAYWRIGHT_MODULE="$PWD/.check/node_modules/playwright" node check.cjs
 ```
 
-The check verifies the official Mermaid npm archive and serves its bundle to a separate browser session. It checks the rendered node labels and links after clicks, Enter and Space, and a burst of changes.
+The check verifies the official Mermaid npm archive and serves its bundle to a separate browser session. It checks the rendered node labels and links after clicks, Enter and Space, a burst of changes, and natural SVG dimensions after every view change.
 
 ## Optional coffee
 
