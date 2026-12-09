@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Replace the oldest entry in a bounded NutsDB cache](examples/nutsdb-record-limit) | Admit new entries at the record limit and retain FIFO order across restarts. |
 | [Update an existing listmonk translation in the browser](examples/listmonk-translation-editor) | Resume a Slovenian translation and download the edited language file. |
 | [Color the filename inside a full lualine path](examples/lualine-filename-color) | Keep directories and file status markers in the section color. |
 | [Mantine external SVG themes](examples/mantine-external-svg-theme) | Let external SVG illustrations follow the app color scheme |
