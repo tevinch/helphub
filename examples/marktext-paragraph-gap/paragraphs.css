@@ -1,0 +1,3 @@
+.mu-container > p.mu-paragraph + p.mu-paragraph {
+  margin-block-start: 1.5em;
+}
