@@ -2,6 +2,8 @@
 
 Use Just’s JSON dump to see recipes and aliases hidden from `just --list`. The Python 3 helper prints their names and descriptions, marks private entries, and uses Just’s own `--show` output for exact alias targets. It only runs inspection commands. Use it with a justfile you already trust.
 
+If your installed version lists `--include-private` in `just --help`, you can run `just --list --include-private` directly. On Bazzite, use `ujust --list --include-private`. The option was merged after 1.59.0. The helper below also works on 1.59.0 and prints qualified alias targets. [Upstream change and examples](https://github.com/casey/just/pull/3796)
+
 ## Try it on Bazzite
 
 Download [list-recipes.py](list-recipes.py), then run these commands from the folder where you saved it.

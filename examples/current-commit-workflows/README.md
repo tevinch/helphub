@@ -27,6 +27,8 @@ Discovery waits up to 60 seconds for initial and required workflows. With `--exp
 
 GitHub has no single pipeline boundary covering workflows that have not been created yet. Without `--expect`, this waits only for the workflows observed during the discovery and settling period. Give the expected names or IDs when late creation matters. Each expected workflow needs at least one matching run; this does not predict every future event type for that workflow. A future rerun, a workflow chained onto a different commit, or a workflow appearing after the final status check is outside that observed result. The local HEAD must already have been pushed for matching runs to exist.
 
+For a branch with an open pull request, `gh pr checks --watch` follows the checks reported on that PR. Add `--required` to watch only required checks. This can include checks provided by services outside GitHub Actions. [GitHub CLI manual](https://cli.github.com/manual/gh_pr_checks)
+
 For one known run, the built-in command is enough:
 
 ```sh
