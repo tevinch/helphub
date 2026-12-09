@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Switch the sort order in Pagefind’s Component UI](examples/pagefind-result-sort) | Keep the search term and filters when visitors choose relevance, date or title. |
 | [Keep visual snapshots for tests skipped on another platform](examples/testthat-variant-snapshots) | Preserve platform-specific SVG baselines while retaining normal comparisons and cleanup. |
 | [Keep a local copy of the Vue Flow API reference](examples/vue-flow-offline-reference) | Save the official API text and search component, composable and utility examples offline. |
 | [Increase the gap between paragraphs in MarkText](examples/marktext-paragraph-gap) | Change paragraph spacing in the writing view while preserving the Markdown. |

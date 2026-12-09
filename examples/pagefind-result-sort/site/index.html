@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search the field notes</title>
+<link rel="stylesheet" href="./pagefind/pagefind-component-ui.css">
+<main data-pagefind-ignore>
+  <h1>Search the field notes</h1>
+  <pagefind-config faceted></pagefind-config>
+  <pagefind-input></pagefind-input>
+  <pagefind-filter-dropdown filter="section" label="Section"></pagefind-filter-dropdown>
+  <label for="order">Sort results by</label>
+  <select id="order">
+    <option value="">Relevance</option>
+    <option value="date:desc">Date, newest first</option>
+    <option value="date:asc">Date, oldest first</option>
+    <option value="title:asc">Title, A to Z</option>
+    <option value="title:desc">Title, Z to A</option>
+  </select>
+  <pagefind-summary></pagefind-summary>
+  <pagefind-results></pagefind-results>
+</main>
+<script type="module">
+  import './pagefind/pagefind-component-ui.js';
+
+  const instance = window.PagefindComponents.getInstanceManager().getInstance('default');
+  const order = document.querySelector('#order');
+  const [initialSort] = Object.entries(instance.searchSort);
+  if (initialSort) order.value = initialSort.join(':');
+
+  order.addEventListener('change', (event) => {
+    const [key, direction] = event.currentTarget.value.split(':');
+    instance.searchSort = key ? { [key]: direction } : {};
+    instance.triggerSearch(instance.searchTerm);
+  });
+</script>
+</html>
