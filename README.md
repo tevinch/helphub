@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Adjust JavaScript identifier colors in Monokai](examples/javascript-monokai) | Keep the Monokai palette while softening ordinary JavaScript names. |
 | [Align rows and columns across D2 grids](examples/d2-sibling-grid-tracks) | Keep sibling grid cells and their connecting lines aligned as labels change. |
 | [Link source-only helpers in roxygen2](examples/roxygen-source-only-links) | Keep internal helpers linked during a temporary help build without warnings during routine documentation. |
 | [Fold and reopen every MarkText outline branch](examples/marktext-outline) | Collapse the full heading tree with one click and reopen it without editing the document. |
