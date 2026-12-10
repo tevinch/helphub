@@ -1,0 +1,13 @@
+.tnc-list-body .tn-calendar-list-entry .task-card .task-card__metadata {
+  flex-wrap: wrap !important;
+  justify-content: flex-start;
+}
+.tnc-list-body .tn-calendar-list-entry .task-card__metadata > .task-card__metadata-values {
+  order: 3;
+  flex: 1 1 100% !important;
+  min-width: 0;
+}
+.tnc-list-body .tn-calendar-list-entry .task-card__metadata > .task-card__badges {
+  order: 2;
+  margin-inline-start: 0;
+}

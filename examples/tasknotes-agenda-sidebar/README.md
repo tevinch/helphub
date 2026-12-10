@@ -14,6 +14,16 @@ The example was checked on macOS with Obsidian 1.15.1 and TaskNotes 5.2.0 at rig
 
 [Obsidian CSS snippets](https://obsidian.md/help/snippets) · [TaskNotes Agenda view](https://tasknotes.dev/obsidian/views/agenda-view/)
 
+## Use the same layout in the main pane and sidebar
+
+For both panes, switch off **agenda-sidebar** and enable [agenda-rows.css](agenda-rows.css) instead. This version uses flat selectors for TaskNotes calendar task lists. On macOS with Obsidian 1.15.1 and TaskNotes 5.2.0, the same recurring 11:30–13:30 task showed its attachment and custom field below the time and controls in both panes. Windows has not been verified.
+
+If enabling the snippet has no visible effect, temporarily add the rule below. An orange outline around the actual time means this selector matches the row. If the outline is missing, check that Obsidian lists and enables the `.css` file and whether the row is a Markdown task or an event from a calendar feed. Remove the diagnostic line after checking.
+
+```css
+.tn-calendar-list-time { outline: 2px dashed orange !important; }
+```
+
 ## Optional coffee
 
 This example is free. If it saved you time, a coffee is welcome and entirely optional.
