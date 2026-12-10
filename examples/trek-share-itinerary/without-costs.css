@@ -1,0 +1,6 @@
+/* TREK v5.2.2 trip-plan print preview. */
+table.glance:has(th.glance-end) tr > :last-child,
+.day-cost,
+.timeline .chip-green {
+  display: none !important;
+}
