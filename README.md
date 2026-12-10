@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Remove an unwanted face from the LightCraft catalog](examples/lightcraft-unnamed-faces) | Clear false detections and keep the photo and its other face regions. |
 | [Share a Ratatui screen with a browser frontend](examples/ratatui-shared-screen) | Reuse one layout and state update in a terminal and a Ratzilla page. |
 | [Adjust JavaScript identifier colors in Monokai](examples/javascript-monokai) | Keep the Monokai palette while softening ordinary JavaScript names. |
 | [Align rows and columns across D2 grids](examples/d2-sibling-grid-tracks) | Keep sibling grid cells and their connecting lines aligned as labels change. |
