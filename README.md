@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Save a RawTherapee batch for later exports](examples/rawtherapee-repeat-batch) | Repeat a saved selection with its individual processing profiles for TIFF prints or JPEG previews. |
 | [Keep neighboring pages visible in the Zim index](examples/zim-new-page-position) | Leave room around the selected page after adding a child or saving a journal entry. |
 | [Share a TREK itinerary PDF without its costs](examples/trek-share-itinerary) | Remove structured costs from one printable copy while retaining the saved itinerary. |
 | [Print a visible URL from a Trilium note](examples/trilium-printable-url) | Keep the full web address readable when the note is printed or shared as a PDF. |
