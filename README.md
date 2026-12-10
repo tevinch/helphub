@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Open a new tab in a running Zellij session](examples/zellij-existing-session-tab) | Launch a terminal app from a shell or a desktop entry into the intended session. |
 | [Keep a different layout grid in each Tiled map](examples/tiled-map-guides) | Switch between metatile and screen guides with per-map spacing and offsets. |
 | [Connect doors across Tiled room maps](examples/tiled-room-doors) | Resolve room transitions and preview both directions in world space. |
 | [Run a first SPWN program](examples/spwn-first-program) | Compile a small level object from a text file and see its coordinates change. |

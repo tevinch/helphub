@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Read notes in Zellij
+Terminal=false
+Exec=zellij --session work action new-tab --name Notes -- less "/path/to/meeting notes.txt"
