@@ -1,0 +1,60 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "orientation": "orthogonal",
+  "width": 10,
+  "height": 7,
+  "tilewidth": 16,
+  "tileheight": 16,
+  "layers": [
+    {
+      "id": 1,
+      "type": "objectgroup",
+      "name": "Room objects",
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 1,
+          "name": "west",
+          "point": true,
+          "x": 20,
+          "y": 60,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "toMap",
+              "type": "file",
+              "value": "hall.tmj"
+            },
+            {
+              "name": "toDoor",
+              "type": "string",
+              "value": "east"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Bench",
+          "x": 60,
+          "y": 80,
+          "width": 32,
+          "height": 8,
+          "rotation": 0,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "tilesets": [],
+  "nextlayerid": 2,
+  "nextobjectid": 3,
+  "renderorder": "right-down",
+  "infinite": false
+}
