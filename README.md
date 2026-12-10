@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Exchange photo captions through darktable sidecars](examples/darktable-sidecar-caption) | Read and revise the headline and caption while preserving the separate photo title. |
 | [Stream typed writexl reports with several heading rows](examples/writexl-streamed-report-headings) | Write grouped or unmerged headings above dates and numbers without building a list for every cell. |
 | [Inspect a live table beside the marimo editor](examples/marimo-live-table-window) | Page through a wide dataframe in a second window while editing its transformation. |
 | [Show a command hint before PowerShell executes it](examples/posh-command-hint) | Keep the Oh My Posh transient prompt while suggesting a command shortcut. |
