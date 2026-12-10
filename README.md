@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Print a visible URL from a Trilium note](examples/trilium-printable-url) | Keep the full web address readable when the note is printed or shared as a PDF. |
 | [Insert a Trilium table row using the keyboard](examples/trilium-table-row-keys) | Reach the row menu from the middle of a table and type directly into the new cell. |
 | [Hide the shortcut hint on TaskNotes list toolbars](examples/tasknotes-toolbar-shortcuts) | Keep creating tasks with the keyboard or the New button while hiding the boxed key. |
 | [Resume a long OCR job from completed page ranges](examples/ocrmypdf-resume-batches) | Keep searchable pages and restart an interrupted batch from the last complete PDF. |
