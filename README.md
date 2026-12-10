@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Keep neighboring pages visible in the Zim index](examples/zim-new-page-position) | Leave room around the selected page after adding a child or saving a journal entry. |
 | [Share a TREK itinerary PDF without its costs](examples/trek-share-itinerary) | Remove structured costs from one printable copy while retaining the saved itinerary. |
 | [Print a visible URL from a Trilium note](examples/trilium-printable-url) | Keep the full web address readable when the note is printed or shared as a PDF. |
 | [Insert a Trilium table row using the keyboard](examples/trilium-table-row-keys) | Reach the row menu from the middle of a table and type directly into the new cell. |
