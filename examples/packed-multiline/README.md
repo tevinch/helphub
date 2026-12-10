@@ -2,6 +2,10 @@
 
 A chart with thousands of short paths can spend more bytes describing each NumPy array than storing its vertices. This example writes the x and y coordinates as two contiguous float64 buffers. A small Bokeh transform maps the IDs in a regular data source to views over those buffers. Each source row still represents one path, so a tap selects that row and a tooltip can read its label.
 
+## Choosing a version
+
+This example targets Bokeh 3.10.2. A maintainer reports native rectangular NumPy input on the 4.0 development branch. The published `4.0.0.dev11` wheel still raises `RuntimeError: Columns need to be 1D` for `p.multi_line(xs=xs, ys=ys)` with two `(2, 3)` float64 arrays. The development-branch result and the 3.10.2 example apply to different builds. [Upstream example and measurements](https://github.com/bokeh/bokeh/issues/15774#issuecomment-7559807951)
+
 Install Bokeh and NumPy, then run:
 
 ```sh

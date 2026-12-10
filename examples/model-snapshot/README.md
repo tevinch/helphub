@@ -2,6 +2,8 @@
 
 A Stanza package version and a model tag identify different things. If you need to rerun an experiment with exactly the same model files, retain the model bytes and the matching `resources.json`, rather than relying on a tag staying unchanged. This example addresses the [model-versioning question](https://github.com/stanfordnlp/stanza/issues/1710) with existing Stanza parameters.
 
+The maintainers have proposed per-language revisions for a future release, with the resources file selecting the model revision and an option to retrieve earlier revisions. The current published release is 1.15.1 as of December 10, 2026. The example below pins the files used in its 1.15.0 experiment. [Revision proposal](https://github.com/stanfordnlp/stanza/issues/1710#issuecomment-7570633399) · [Stanza 1.15.1](https://github.com/stanfordnlp/stanza/releases/tag/v1.15.1)
+
 The native configuration is:
 
 ```python
