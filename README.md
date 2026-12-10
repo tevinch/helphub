@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Keep incoming Hugo footnote links stable](examples/hugo-stable-footnote-links) | Link to the same passage after another footnote is inserted. |
 | [Keep standalone Bokeh multiline charts compact](examples/packed-multiline) | Store fixed-width path coordinates compactly while preserving separate hover and selection rows. |
 | [Switch the sort order in Pagefind’s Component UI](examples/pagefind-result-sort) | Keep the search term and filters when visitors choose relevance, date or title. |
 | [Keep visual snapshots for tests skipped on another platform](examples/testthat-variant-snapshots) | Preserve platform-specific SVG baselines while retaining normal comparisons and cleanup. |
