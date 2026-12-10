@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Navigate to a collaborator in Tiptap](examples/tiptap-client-caret) | Find the correct remote caret when tabs share a name and color. |
 | [Merge LosslessCut clips by label](examples/losslesscut-label-groups) | Export disjoint cuts once and join each label in the chosen order. |
 | [Use Ruff and Oxfmt in the Mayoi editor](examples/mayoi-formatters) | Format open buffers with the appropriate tool and project settings. |
 | [Use plainb and Jupytext in separate environments](examples/jupytext-separate-environments) | Edit a text notebook in Lab and convert the same file with the Jupytext CLI and Python API. |
