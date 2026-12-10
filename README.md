@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Read the game clock on a Tracy simulation zone](examples/tracy-game-clock) | Match profiling samples to the simulation day and time across pauses and midnight. |
 | [Keep uploaded images at their insertion point in Tiptap](examples/tiptap-image-upload-position) | Paste or drop an image, keep editing, and retry or remove a failed upload. |
 | [Navigate to a collaborator in Tiptap](examples/tiptap-client-caret) | Find the correct remote caret when tabs share a name and color. |
 | [Merge LosslessCut clips by label](examples/losslesscut-label-groups) | Export disjoint cuts once and join each label in the chosen order. |
