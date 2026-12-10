@@ -1,0 +1,4 @@
+/* Keep the New action and C shortcut. Hide its keycap in Task List views. */
+.tasknotes-view-active:has(.tn-tasknotesTaskList) .tn-bases-new-task-btn .tn-key-hint {
+  display: none;
+}

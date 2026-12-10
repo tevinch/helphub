@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Hide the shortcut hint on TaskNotes list toolbars](examples/tasknotes-toolbar-shortcuts) | Keep creating tasks with the keyboard or the New button while hiding the boxed key. |
 | [Resume a long OCR job from completed page ranges](examples/ocrmypdf-resume-batches) | Keep searchable pages and restart an interrupted batch from the last complete PDF. |
 | [Exchange photo captions through darktable sidecars](examples/darktable-sidecar-caption) | Read and revise the headline and caption while preserving the separate photo title. |
 | [Stream typed writexl reports with several heading rows](examples/writexl-streamed-report-headings) | Write grouped or unmerged headings above dates and numbers without building a list for every cell. |
