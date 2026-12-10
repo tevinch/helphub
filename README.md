@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Exclude development notes from a pkgdown site](examples/pkgdown-site-inputs) | Keep selected Markdown files out of rendered pages, search and the sitemap. |
 | [Check links inside Markdown notes and tabs](examples/lychee-admonition-links) | Find links in document content while skipping literal code examples. |
 | [Keep incoming Hugo footnote links stable](examples/hugo-stable-footnote-links) | Link to the same passage after another footnote is inserted. |
 | [Keep standalone Bokeh multiline charts compact](examples/packed-multiline) | Store fixed-width path coordinates compactly while preserving separate hover and selection rows. |
