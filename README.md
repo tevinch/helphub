@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Link source-only helpers in roxygen2](examples/roxygen-source-only-links) | Keep internal helpers linked during a temporary help build without warnings during routine documentation. |
 | [Fold and reopen every MarkText outline branch](examples/marktext-outline) | Collapse the full heading tree with one click and reopen it without editing the document. |
 | [Keep the visible edges of a rotated Flet image clickable](examples/flet-rotated-image-edges) | Turn a rectangular image repeatedly by clicking its current left, top or right edge. |
 | [Open a HeroUI modal on a long press](examples/heroui-long-press-modal) | Open a controlled dialog directly from its button with a pointer or keyboard. |
