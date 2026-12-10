@@ -21,7 +21,7 @@ The renderer enables admonitions, tabs, SuperFences and heading IDs. Match the e
 
 With the same environment active, run `python verify.py`. With lychee 0.24.2, the source-only check found all three relative links inside a nested note and tabs, including a reference-style link. It skipped the URLs in two fenced commands and an inline code span. A missing content link caused the real offline check to fail. Restoring its target made it pass.
 
-[Lychee preprocessor documentation](https://github.com/lycheeverse/lychee/tree/lychee-v0.24.2#command-line-usage) · [PyMdown tabbed extension](https://facelessuser.github.io/pymdown-extensions/extensions/tabbed/)
+[Lychee preprocessor documentation](https://github.com/lycheeverse/lychee/tree/lychee-v0.24.2#supported-file-formats) · [PyMdown tabbed extension](https://facelessuser.github.io/pymdown-extensions/extensions/tabbed/)
 
 ## Optional coffee
 
