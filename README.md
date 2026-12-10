@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Run a first SPWN program](examples/spwn-first-program) | Compile a small level object from a text file and see its coordinates change. |
 | [Give the TaskNotes agenda time range its own sidebar row](examples/tasknotes-agenda-sidebar) | Keep time, recurrence and details together while leaving room for attachments and custom fields. |
 | [Mirror tiles with an LDtk IntGrid rule](examples/ldtk-rule-mirrors) | Match mirrored neighbors or give a center-only tile a fixed facing. |
 | [Match the first FzfLua picker to the editor](examples/fzf-lua-first-open) | Load the command at startup and use the editor background for the list and preview. |

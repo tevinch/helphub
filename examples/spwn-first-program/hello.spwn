@@ -1,0 +1,4 @@
+extract obj_props
+$.print("First SPWN build")
+$.print(4 * 3)
+$.add(obj { OBJ_ID: 1, X: 30, Y: 60 })
