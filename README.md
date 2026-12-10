@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Mirror tiles with an LDtk IntGrid rule](examples/ldtk-rule-mirrors) | Match mirrored neighbors or give a center-only tile a fixed facing. |
 | [Match the first FzfLua picker to the editor](examples/fzf-lua-first-open) | Load the command at startup and use the editor background for the list and preview. |
 | [Read the game clock on a Tracy simulation zone](examples/tracy-game-clock) | Match profiling samples to the simulation day and time across pauses and midnight. |
 | [Keep uploaded images at their insertion point in Tiptap](examples/tiptap-image-upload-position) | Paste or drop an image, keep editing, and retry or remove a failed upload. |
