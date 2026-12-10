@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Keep a different layout grid in each Tiled map](examples/tiled-map-guides) | Switch between metatile and screen guides with per-map spacing and offsets. |
 | [Connect doors across Tiled room maps](examples/tiled-room-doors) | Resolve room transitions and preview both directions in world space. |
 | [Run a first SPWN program](examples/spwn-first-program) | Compile a small level object from a text file and see its coordinates change. |
 | [Give the TaskNotes agenda time range its own sidebar row](examples/tasknotes-agenda-sidebar) | Keep time, recurrence and details together while leaving room for attachments and custom fields. |
