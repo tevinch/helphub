@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>D2 palette preview</title>
+<style>
+  .night-diagram { display: none }
+  .night .day-diagram { display: none }
+  .night .night-diagram { display: block }
+</style>
+<button type="button" onclick="document.documentElement.classList.toggle('night')">Switch diagram theme</button>
+<img class="day-diagram" src="light.svg" alt="Records flow to Preview; a separate swatch keeps the author's color">
+<img class="night-diagram" src="dark.svg" alt="Records flow to Preview; a separate swatch keeps the author's color">
+</html>

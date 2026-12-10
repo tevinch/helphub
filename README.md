@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Render two palettes from the same D2 diagram](examples/d2-renderer-palette) | Apply site-selected palettes while preserving the article diagram and its layout. |
 | [Keep TaskNotes status keys and create undated tasks](examples/tasknotes-backlog-defaults) | Set a display name and task defaults while keeping existing stored keys. |
 | [Isolate a named mesh in a TextureCraft AO bake](examples/texturecraft-isolated-ao) | Prevent nearby meshes from casting occlusion onto a selected texture set. |
 | [Remove an unwanted face from the LightCraft catalog](examples/lightcraft-unnamed-faces) | Clear false detections and keep the photo and its other face regions. |
