@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Insert a Trilium table row using the keyboard](examples/trilium-table-row-keys) | Reach the row menu from the middle of a table and type directly into the new cell. |
 | [Hide the shortcut hint on TaskNotes list toolbars](examples/tasknotes-toolbar-shortcuts) | Keep creating tasks with the keyboard or the New button while hiding the boxed key. |
 | [Resume a long OCR job from completed page ranges](examples/ocrmypdf-resume-batches) | Keep searchable pages and restart an interrupted batch from the last complete PDF. |
 | [Exchange photo captions through darktable sidecars](examples/darktable-sidecar-caption) | Read and revise the headline and caption while preserving the separate photo title. |
