@@ -1,0 +1,4 @@
+newmtl FloorPaint
+Kd 0.7 0.7 0.7
+newmtl CoverPaint
+Kd 0.5 0.5 0.5
