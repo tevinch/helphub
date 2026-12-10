@@ -1,0 +1,16 @@
+/* Give the full time range and its controls a row under the task title. */
+.mod-right-split .tasknotes-plugin .tnc-list--agenda .tn-calendar-list-entry
+.task-card .task-card__metadata:has(> .tn-calendar-list-stamp .tn-calendar-list-time) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  column-gap: 0.35rem;
+  row-gap: 0.2rem;
+
+  > .task-card__priority-dot { order: 0; }
+  > .tn-calendar-list-stamp { order: 1; }
+  > .task-card__badges { order: 2; margin-inline-start: 0; }
+  > .task-card__metadata-values { order: 3; flex: 1 1 100%; min-width: 0; }
+  > .task-card__date-slot, > .task-card__metadata-overflow { order: 4; }
+}
