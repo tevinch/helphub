@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Inspect a live table beside the marimo editor](examples/marimo-live-table-window) | Page through a wide dataframe in a second window while editing its transformation. |
 | [Show a command hint before PowerShell executes it](examples/posh-command-hint) | Keep the Oh My Posh transient prompt while suggesting a command shortcut. |
 | [Open a new tab in a running Zellij session](examples/zellij-existing-session-tab) | Launch a terminal app from a shell or a desktop entry into the intended session. |
 | [Keep a different layout grid in each Tiled map](examples/tiled-map-guides) | Switch between metatile and screen guides with per-map spacing and offsets. |
