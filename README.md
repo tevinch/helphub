@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Keep uploaded images at their insertion point in Tiptap](examples/tiptap-image-upload-position) | Paste or drop an image, keep editing, and retry or remove a failed upload. |
 | [Navigate to a collaborator in Tiptap](examples/tiptap-client-caret) | Find the correct remote caret when tabs share a name and color. |
 | [Merge LosslessCut clips by label](examples/losslesscut-label-groups) | Export disjoint cuts once and join each label in the chosen order. |
 | [Use Ruff and Oxfmt in the Mayoi editor](examples/mayoi-formatters) | Format open buffers with the appropriate tool and project settings. |
