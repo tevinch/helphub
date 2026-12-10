@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Keep TaskNotes status keys and create undated tasks](examples/tasknotes-backlog-defaults) | Set a display name and task defaults while keeping existing stored keys. |
 | [Isolate a named mesh in a TextureCraft AO bake](examples/texturecraft-isolated-ao) | Prevent nearby meshes from casting occlusion onto a selected texture set. |
 | [Remove an unwanted face from the LightCraft catalog](examples/lightcraft-unnamed-faces) | Clear false detections and keep the photo and its other face regions. |
 | [Share a Ratatui screen with a browser frontend](examples/ratatui-shared-screen) | Reuse one layout and state update in a terminal and a Ratzilla page. |
