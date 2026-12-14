@@ -1,0 +1,55 @@
+/* The next sibling is the original section, including its breadcrumb and tabs. */
+.card-panel-host:has(> .card-interactions) + div {
+  display: none;
+}
+
+.card-panel-switch {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 6px;
+  gap: 4px;
+  border-bottom: 1px solid var(--puck-color-border);
+}
+
+.card-panel-switch button {
+  flex: 1;
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: 4px;
+  color: var(--puck-color-text);
+  background: transparent;
+  cursor: pointer;
+}
+
+.card-panel-switch button[aria-pressed="true"] {
+  background: var(--puck-color-interactive-soft);
+  color: var(--puck-color-interactive);
+  font-weight: 600;
+}
+
+.card-panel-switch button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.card-panel-switch button:focus-visible {
+  outline: 2px solid var(--puck-color-focus-ring);
+}
+
+.card-interactions h2 {
+  padding: 12px 16px;
+  margin: 0;
+  font-size: 16px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.card-interactions fieldset {
+  margin: 0;
+  padding: 0 16px 16px;
+  min-width: 0;
+  border: 0;
+}
