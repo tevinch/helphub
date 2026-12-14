@@ -1,8 +1,29 @@
 # Use plainb in JupyterLab and Jupytext from Python
 
-Keep the JupyterLab environment in which plainb already opens your text notebooks. Install Jupytext in a second environment for command-line conversion and for Python tools that import it. Both environments can work on files in the same directory.
+For a class that shares a Python environment, keep plainb as the editor and use Jupytext for scripts and conversions. If you cannot change the Lab server settings, you can also use a separate conversion environment.
 
-## Set up the conversion environment
+## One environment for a class
+
+In the environment that runs Lab, install both packages and disable the Jupytext frontend for that environment. These versions were checked together.
+
+```sh
+python -m pip install jupyterlab==4.6.7 jupyter-plainb==0.2.3 jupytext==1.19.8
+jupyter labextension disable --level=sys_prefix jupyterlab-jupytext
+python -c "import sys; print(sys.prefix)"
+```
+
+In the directory printed by the last command, add the following to `etc/jupyter/jupyter_server_config.py`. Keep existing settings. The server extension uses an **underscore**, while the Lab extension uses a **hyphen**.
+
+```python
+c = get_config()
+c.ServerApp.jpserver_extensions.update({"jupyterlab_jupytext": False})
+```
+
+Restart the Lab server and reload the browser. This changes server behavior for everyone on that server. Use it where plainb should own text notebook editing and nobody needs Jupytext pairing on save. To undo the change, remove the added server setting, run `jupyter labextension enable --level=sys_prefix jupyterlab-jupytext` and restart Lab.
+
+Open `demo.py` with **Open With → Notebook**, edit a value and save. From the same environment in this example directory, run `python roundtrip.py demo.py` and open the printed script in plainb. In a Firefox check the server exposed the script as a regular file, plainb saved both cells, and a second Lab session reopened a script containing both the saved edit and a further edit made through the Jupytext Python API.
+
+## Separate conversion environment
 
 Run these commands from the directory containing this example.
 

@@ -1,6 +1,8 @@
 # Render two product palettes from one D2 diagram
 
-A D2 spread import lets the renderer apply a palette after it reads the article diagram. The article file stays where it is. Its nested imports still resolve relative to that file, and D2 merges its configuration with the renderer's overrides.
+Use this for a diagram you can import from a file. The renderer creates a small entry module that imports the drawing and a palette. The original files stay unchanged.
+
+If a service must pass an arbitrary diagram string straight to D2 on standard input, this technique requires an extra step. The stream below contains the **entry module**, so the article and palette must already be available as imports. The checks cover the example’s layout and nested file. Board IDs, import resolution and override precedence for other diagrams need their own checks.
 
 Put the colors in a reusable D2 map such as [palettes/light.d2](./palettes/light.d2). This example uses B1 for the connection stroke and N7 for the canvas.
 
@@ -33,7 +35,7 @@ d2 --theme 0 --dark-theme 0 light.d2 light.svg
 d2 --theme 200 --dark-theme 200 dark.d2 dark.svg
 ```
 
-The example article selects ELK, imports the workflow from a subdirectory, sets a B6 box fill, and gives one node an explicit fill. Both output files retain that layout and those colors. The external palette wins for the tokens it sets. If a source sets a token **only** in `dark-theme-overrides`, include that token in your external palette too when it must stay fixed across system preferences. A complete product palette can specify every slot. [D2 theme slots](https://d2lang.com/tour/themes/#customizing-themes) · [D2 import syntax](https://d2lang.com/tour/imports/)
+The example article selects ELK, imports the workflow from a subdirectory, sets a B6 box fill, and gives one node an explicit fill. Both output files retain that layout and those colors. In this example the external palette wins for the tokens it sets. If a source sets a token **only** in `dark-theme-overrides`, include that token in your external palette too when it must stay fixed across system preferences. A complete product palette can specify every slot. [D2 theme slots](https://d2lang.com/tour/themes/#customizing-themes) · [D2 import syntax](https://d2lang.com/tour/imports/)
 
 ```sh
 python3 verify.py
