@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Export a table of contents with Trilium Markdown](examples/trilium-markdown-contents) | Generate a nested heading list that stays in the exported note. |
 | [Separate Puck’s right panels from field tabs](examples/puck-inspector-panels) | Switch between Inspector and Interactions while keeping the native sidebar and field selection. |
 | [Filter git-cliff releases by path or commit subject](examples/git-cliff-path-or-message) | Include component changes and CI fixes without losing the release boundaries. |
 | [Read long attachment names in TaskNotes](examples/tasknotes-attachment-names) | Distinguish files with the same prefix when creating or editing a task. |
