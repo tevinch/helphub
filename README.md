@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Restart a DayPicker range on an earlier date](examples/daypicker-restart-range) | Move the start back and let the next pick finish the range. |
 | [Export distinct fields for two Zotero collections](examples/bibtex-collection-fields) | Write brief and detailed bibliographies from the same shared item by export destination. |
 | [Save a RawTherapee batch for later exports](examples/rawtherapee-repeat-batch) | Repeat a saved selection with its individual processing profiles for TIFF prints or JPEG previews. |
 | [Keep neighboring pages visible in the Zim index](examples/zim-new-page-position) | Leave room around the selected page after adding a child or saving a journal entry. |
