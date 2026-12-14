@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Filter git-cliff releases by path or commit subject](examples/git-cliff-path-or-message) | Include component changes and CI fixes without losing the release boundaries. |
 | [Read long attachment names in TaskNotes](examples/tasknotes-attachment-names) | Distinguish files with the same prefix when creating or editing a task. |
 | [Forward a dash-leading value with Pydantic Settings](examples/pydantic-dash-values) | Pass a flag to a child command as one argument. |
 | [Keep named Zellij sessions and discard scratch layouts](examples/zellij-temporary-sessions) | Keep a named project available after quitting and skip saving scratch sessions. |
