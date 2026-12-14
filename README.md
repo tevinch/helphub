@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Read long attachment names in TaskNotes](examples/tasknotes-attachment-names) | Distinguish files with the same prefix when creating or editing a task. |
 | [Forward a dash-leading value with Pydantic Settings](examples/pydantic-dash-values) | Pass a flag to a child command as one argument. |
 | [Keep named Zellij sessions and discard scratch layouts](examples/zellij-temporary-sessions) | Keep a named project available after quitting and skip saving scratch sessions. |
 | [Restart a DayPicker range on an earlier date](examples/daypicker-restart-range) | Move the start back and let the next pick finish the range. |

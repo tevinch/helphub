@@ -1,0 +1,10 @@
+/* Allow both queued filenames and saved attachment buttons to wrap. */
+.modal.tasknotes-plugin .task-attachments-field .task-attachment-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  height: auto;
+  max-height: none;
+  text-align: start;
+  line-height: 1.4;
+}
