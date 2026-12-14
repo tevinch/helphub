@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "scripts": {
+    "start": "http-server . -a 127.0.0.1 -p 8080 -c-1"
+  },
+  "dependencies": {
+    "@maplibre/maplibre-gl-leaflet": "0.1.4",
+    "@protomaps/basemaps": "5.7.2",
+    "fflate": "0.8.4",
+    "leaflet": "1.9.4",
+    "maplibre-gl": "6.22.0",
+    "pmtiles": "4.5.0"
+  },
+  "devDependencies": {
+    "http-server": "14.1.1"
+  }
+}

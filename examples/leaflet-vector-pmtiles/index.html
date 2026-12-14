@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>San Francisco waterfront · Leaflet and PMTiles</title>
+  <link rel="stylesheet" href="./node_modules/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="./node_modules/maplibre-gl/dist/maplibre-gl.css">
+  <style>
+    body { margin: 0; color: #163542; font: 16px/1.4 system-ui, sans-serif; }
+    main { display: grid; grid-template-rows: auto 1fr; height: 100dvh; }
+    header { padding: 1rem 1.25rem; }
+    h1 { margin: 0; font-size: 1.25rem; }
+    p { margin: .2rem 0 0; color: #40606b; }
+    #map { min-height: 300px; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "leaflet": "./node_modules/leaflet/dist/leaflet-src.esm.js",
+        "maplibre-gl": "./node_modules/maplibre-gl/dist/maplibre-gl.mjs",
+        "@maplibre/maplibre-gl-leaflet": "./node_modules/@maplibre/maplibre-gl-leaflet/dist/leaflet-maplibre-gl.mjs",
+        "@protomaps/basemaps": "./node_modules/@protomaps/basemaps/dist/esm/index.js",
+        "pmtiles": "./node_modules/pmtiles/dist/esm/index.js",
+        "fflate": "./node_modules/fflate/esm/browser.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>San Francisco waterfront</h1>
+      <p id="status" role="status">Loading the vector basemap…</p>
+    </header>
+    <div id="map" aria-label="Map of the San Francisco waterfront"></div>
+  </main>
+  <script type="module" src="./map.js"></script>
+</body>
+</html>

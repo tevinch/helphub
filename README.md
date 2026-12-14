@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Leaflet with vector PMTiles](examples/leaflet-vector-pmtiles) | Keep Leaflet controls and popups over a Protomaps vector basemap. |
 | [Export a table of contents with Trilium Markdown](examples/trilium-markdown-contents) | Generate a nested heading list that stays in the exported note. |
 | [Separate Puck’s right panels from field tabs](examples/puck-inspector-panels) | Switch between Inspector and Interactions while keeping the native sidebar and field selection. |
 | [Filter git-cliff releases by path or commit subject](examples/git-cliff-path-or-message) | Include component changes and CI fixes without losing the release boundaries. |
