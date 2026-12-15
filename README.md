@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Wait for a pause before sending workspace symbol queries](examples/mini-live-symbols) | Keep MiniExtra’s formatting and jumps while reducing requests during typing. |
 | [Keep native dialog cancellation with React Router](examples/router-native-dialog) | Let Cancel close the dialog while Save posts to a route action or fetcher. |
 | [Keep a hashed Wasm file and its ES module in sync](examples/esbuild-wasm-url) | Let esbuild name the binary and the importing entry in the same build. |
 | [Filter SilverBullet queries by source](examples/silverbullet-index-sources) | Keep local pages, tags and documents while excluding the paths bundled with version 3.0.1. |
