@@ -1,0 +1,9 @@
+/* Multiply the Reader font setting. Try 1.5 at normal zoom or 2 at half zoom. */
+html.obsidian-reader-active .obsidian-reader-content article {
+  font-size: calc(var(--font-text-size) * 1.5);
+}
+
+/* Optional. Remove this rule to keep the chapter list. */
+html.obsidian-reader-active .obsidian-reader-left-sidebar .obsidian-reader-outline {
+  display: none;
+}

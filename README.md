@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Enlarge article text in Obsidian Web Clipper Reader](examples/clipper-reader-size) | Keep the text controls working at half zoom or hide the chapter list at normal zoom. |
 | [Hydrate an independent Solid widget](examples/solid-widget-hydration) | Keep early taps and the original server-rendered buttons whichever client bundle arrives first. |
 | [Explicit nulls in CoalescingMergeTree](examples/clickhouse-explicit-null) | Clear a city, leave it unchanged or set an empty string in a batch update. |
 | [Wait for a pause before sending workspace symbol queries](examples/mini-live-symbols) | Keep MiniExtra’s formatting and jumps while reducing requests during typing. |
