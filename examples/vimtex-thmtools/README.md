@@ -2,6 +2,10 @@
 
 After `\declaretheorem[name=Theorem]{mytheorem}`, type `\begin{myth` and press **Ctrl-X Ctrl-O** in Insert mode. Pick `mytheorem`. The same name is available after `\end{myth`.
 
+**Try native completion first.** VimTeX [added theorem completion](https://github.com/lervag/vimtex/commit/32ddf0ee8b13407c2e668ce0103104b3462b3513) after the 2.18 release. On a checkout containing that change, open [sample.tex](sample.tex) without sourcing the wrapper and try the keys above. On [fe5f36b](https://github.com/lervag/vimtex/commit/fe5f36bf024b12388c70b1027a75568d3b763146) with Neovim 0.13.0, all three names and the closing environment completed. Try it on a fresh line. In a second check, repeating completion with a closing brace already present produced an extra `}`.
+
+## For VimTeX 2.18
+
 The small [Vimscript file](thmtools.vim) passes completion to VimTeX first, then adds environment names from the saved preamble. It uses the name inside braces, so `name=Theorem` can change the printed heading without changing what you type.
 
 ## Try it with a document

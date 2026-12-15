@@ -12,7 +12,7 @@ ${query[[from t = index.tags()
 ]]}
 ```
 
-This also drops your own library pages. To keep them, filter by the exact paths that ship with SilverBullet.
+This also drops your own library pages. To keep them, you can [use file permissions](#use-file-permissions) or [match the paths shipped with 3.0.1](#keep-your-own-library-pages).
 
 ## Keep your own Library pages
 
@@ -49,7 +49,16 @@ ${query[[from r = index.relations("mention")
 
 Filter **before** grouping or selecting tag names. If your notes and a bundled page share a tag, you keep the occurrences from your notes. Include the source in the result when you want a row for each page.
 
-## What the filter knows
+## Use file permissions
+
+In a writable space you can skip the list of bundled files. Use [By Permission.md](By%20Permission.md) **instead of** the first script on the same helper page, then run **System: Reload**. Both define the same function, so keep just one. The queries above stay the same.
+
+- For a filter with **no list**, leave out the two lines starting with `bundled["Library/Repository/`. The script takes a snapshot of the read-only files under `Library/` via [space.listFiles()](https://github.com/silverbulletmd/silverbullet/blob/3.0.1/client/plugos/syscalls/space.ts#L276-L281) each time it loads. It looks up `.md` filenames for pages and full filenames for documents. Reload after an upgrade or permission change.
+- For the same exclusions as the original example in 3.0.1, keep those two lines. The bundled repository definitions [allow edits](https://github.com/silverbulletmd/silverbullet/blob/3.0.1/server-common/src/space/embed.rs#L21-L56), so a read-only check skips neither. Remove either line if you use your own copy of that definition.
+
+In the test space, the permission check alone excluded 81 pages and six plugs. It kept 12 pages, including a personal note under `Library/Std/` and both editable repository definitions. Including the two lines brought the page count down to 10. The same queries still picked up a newly added note. A read-only custom library file would be hidden too. Use the original path version if your space reports your own files as read-only.
+
+## What the path filter knows
 
 The two lookup tables are the exact paths of the [83 bundled pages](https://github.com/silverbulletmd/silverbullet/tree/3.0.1/libraries/Library) and [six plugs](https://github.com/silverbulletmd/silverbullet/tree/3.0.1/plugs) from version 3.0.1. This keeps even a custom page under `Library/Std/` if its name isn’t in the table. Review the lists on upgrade. Remove an entry if you keep your own override at that exact path.
 
