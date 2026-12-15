@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Insert PDF backgrounds in Xournal++](examples/xournal-pdf-order) | Pick an ordered page list once and keep existing annotations on their original pages. |
 | [Browse pages only in SilverBullet](examples/silverbullet-pages-tree) | Keep attachments in place and out of the navigation tree and its search results. |
 | [Resize email images in SunEditor](examples/suneditor-fluid-images) | Keep drag handles and save a percentage width for a responsive table. |
 | [Test multiline changes with StrykerJS](examples/stryker-overlap) | Check mutations that overlap edits across several files in one run. |
