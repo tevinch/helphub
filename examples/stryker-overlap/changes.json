@@ -1,0 +1,4 @@
+{
+  "src/site/rules.ts": [3],
+  "src/cart/rules.ts": [7, 12, 15]
+}

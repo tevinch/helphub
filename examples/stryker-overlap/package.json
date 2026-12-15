@@ -1,0 +1,12 @@
+{
+  "name": "stryker-overlap-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "stryker run && node verify.mjs"
+  },
+  "devDependencies": {
+    "@stryker-mutator/api": "10.1.1",
+    "@stryker-mutator/core": "10.1.1"
+  }
+}
