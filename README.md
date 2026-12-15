@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Hydrate an independent Solid widget](examples/solid-widget-hydration) | Keep early taps and the original server-rendered buttons whichever client bundle arrives first. |
 | [Explicit nulls in CoalescingMergeTree](examples/clickhouse-explicit-null) | Clear a city, leave it unchanged or set an empty string in a batch update. |
 | [Wait for a pause before sending workspace symbol queries](examples/mini-live-symbols) | Keep MiniExtra’s formatting and jumps while reducing requests during typing. |
 | [Keep native dialog cancellation with React Router](examples/router-native-dialog) | Let Cancel close the dialog while Save posts to a route action or fetcher. |
