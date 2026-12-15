@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Read Zig diagnostics in compile-mode with colors](examples/compile-mode-zig-colors) | Stop progress redraws, jump to compiler errors and rerun with the original arguments. |
 | [Miniforge and UniGetUI](examples/miniforge-unigetui) | Identify the base interpreter and check which packages conda already manages. |
 | [Enlarge article text in Obsidian Web Clipper Reader](examples/clipper-reader-size) | Keep the text controls working at half zoom or hide the chapter list at normal zoom. |
 | [Hydrate an independent Solid widget](examples/solid-widget-hydration) | Keep early taps and the original server-rendered buttons whichever client bundle arrives first. |
