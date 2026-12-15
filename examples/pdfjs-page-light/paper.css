@@ -1,0 +1,5 @@
+@media screen {
+  #viewer .page {
+    filter: var(--paper-filter, none);
+  }
+}

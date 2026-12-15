@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF reading light</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; font: 1rem system-ui, sans-serif; display: flex; flex-direction: column;
+    height: 100vh; height: 100dvh; color: #edf3ff; background: #192333 }
+  header, label { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem }
+  header { padding: .55rem 1rem; column-gap: 1.25rem }
+  input { accent-color: #72ddcb; margin: 0 }
+  input[type=checkbox] { width: 1.15rem; height: 1.15rem }
+  input[type=range] { width: clamp(5rem, 18vw, 14rem) }
+  output { min-width: 4ch; font-variant-numeric: tabular-nums }
+  button { font: inherit; color: inherit; background: #28374e; border: 1px solid #8391a6;
+    padding: .35rem .8rem; border-radius: .35rem; cursor: pointer }
+  button:first-child { background: #b6f3e9; color: #192333 }
+  button:disabled { opacity: .65; cursor: wait }
+  :focus-visible { outline: 3px solid #fbd781; outline-offset: 3px }
+  iframe { flex: 1; min-height: 0; width: 100%; border: 0 }
+  p { margin: .4rem 1rem 1rem }
+</style>
+<header>
+  <button type="button" id="open" disabled>Open PDF</button>
+  <label><input id="dark" type="checkbox"> Dark pages</label>
+  <label>Brightness <input id="light" type="range" min="30" max="100" value="100"></label>
+  <output for="light" id="amount">100%</output>
+  <button id="reset" type="button">Reset</button>
+</header>
+<p id="status" role="status">Loading the local PDF.js viewer…</p>
+<iframe title="PDF.js viewer"></iframe>
+<script>
+  const frame = document.querySelector("iframe")
+  const dark = document.querySelector("#dark")
+  const light = document.querySelector("#light")
+  const amount = document.querySelector("#amount")
+  const openButton = document.querySelector("#open")
+  const statusLine = document.querySelector("#status")
+  let viewer
+
+  function update() {
+    const value = light.valueAsNumber
+    amount.value = value + "%"
+    light.setAttribute("aria-valuetext", amount.value)
+    if (!viewer) return
+    const invert = dark.checked ? "invert(1) hue-rotate(180deg) " : ""
+    const filter = invert || value !== 100 ? invert + "brightness(" + value + "%)" : "none"
+    viewer.style.setProperty("--paper-filter", filter)
+  }
+
+  document.querySelector("#reset").onclick = () => {
+    dark.checked = false
+    light.value = "100"
+    update()
+  }
+  dark.onchange = light.oninput = update
+  frame.addEventListener("load", async () => {
+    openButton.disabled = true
+    statusLine.hidden = false
+    const doc = frame.contentDocument
+    if (!doc?.querySelector("#viewer")) {
+      statusLine.textContent = "Check that dist/web/viewer.html exists under the folder containing index.html. Reload over HTTP."
+      return
+    }
+    const sheet = doc.createElement("link")
+    sheet.rel = "stylesheet"
+    sheet.href = new URL("paper.css", location.href).href
+    const loaded = new Promise(resolve => {
+      sheet.onload = () => resolve(true)
+      sheet.onerror = () => resolve(false)
+    })
+    doc.head.append(sheet)
+    if (!await loaded) {
+      statusLine.textContent = "Put paper.css next to index.html and reload."
+      return
+    }
+    viewer = doc.querySelector("#viewer")
+    update()
+    // The viewer creates its own file input after initializing.
+    for (let i = 0; i < 200; i++) {
+      const picker = doc.querySelector("#fileInput")
+      if (picker) {
+        openButton.onclick = () => picker.click()
+        openButton.disabled = false
+        statusLine.hidden = true
+        return
+      }
+      await new Promise(resolve => setTimeout(resolve, 50))
+    }
+    statusLine.textContent = "The viewer didn't initialize. Check the extracted PDF.js version and reload."
+  })
+  frame.src = "dist/web/viewer.html?file="
+</script>
+</html>
