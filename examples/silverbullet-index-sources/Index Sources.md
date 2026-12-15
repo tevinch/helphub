@@ -1,0 +1,113 @@
+# Index sources
+
+```space-lua
+-- Exact page names shipped with SilverBullet 3.0.1.
+local bundled = {
+  ["Library/Repository/SilverBulletMD"] = true,
+  ["Library/Repository/Std"] = true,
+  ["Library/Std"] = true,
+  ["Library/Std/APIs/Action Button"] = true,
+  ["Library/Std/APIs/Aggregate"] = true,
+  ["Library/Std/APIs/Capture"] = true,
+  ["Library/Std/APIs/Code Widget"] = true,
+  ["Library/Std/APIs/Command"] = true,
+  ["Library/Std/APIs/DOM"] = true,
+  ["Library/Std/APIs/Date"] = true,
+  ["Library/Std/APIs/Identity"] = true,
+  ["Library/Std/APIs/Markup Bar"] = true,
+  ["Library/Std/APIs/Schema"] = true,
+  ["Library/Std/APIs/Search"] = true,
+  ["Library/Std/APIs/Syntax"] = true,
+  ["Library/Std/APIs/Tag"] = true,
+  ["Library/Std/APIs/Task State"] = true,
+  ["Library/Std/APIs/Template"] = true,
+  ["Library/Std/APIs/Virtual Page"] = true,
+  ["Library/Std/APIs/Widget"] = true,
+  ["Library/Std/Config"] = true,
+  ["Library/Std/Docs/Markdown"] = true,
+  ["Library/Std/Docs/Querying"] = true,
+  ["Library/Std/Docs/SLIQ Reference"] = true,
+  ["Library/Std/Docs/Space Lua"] = true,
+  ["Library/Std/Docs/Styling"] = true,
+  ["Library/Std/Docs/Tags and Schemas"] = true,
+  ["Library/Std/Docs/Templates"] = true,
+  ["Library/Std/Editor/Mention Inbox"] = true,
+  ["Library/Std/Editor/Mentions"] = true,
+  ["Library/Std/Editor/Page Icon"] = true,
+  ["Library/Std/Editor/Read Only Mode"] = true,
+  ["Library/Std/Editor/Signature"] = true,
+  ["Library/Std/Editor/Table"] = true,
+  ["Library/Std/Infrastructure/Auth"] = true,
+  ["Library/Std/Infrastructure/Export"] = true,
+  ["Library/Std/Infrastructure/Github"] = true,
+  ["Library/Std/Infrastructure/Page Templates"] = true,
+  ["Library/Std/Infrastructure/Query Templates"] = true,
+  ["Library/Std/Infrastructure/Root Tags"] = true,
+  ["Library/Std/Infrastructure/Share Commands"] = true,
+  ["Library/Std/Infrastructure/Share Transforms"] = true,
+  ["Library/Std/Infrastructure/Share"] = true,
+  ["Library/Std/Infrastructure/SilverBullet Share"] = true,
+  ["Library/Std/Infrastructure/Slash Templates"] = true,
+  ["Library/Std/Infrastructure/Tag Page"] = true,
+  ["Library/Std/Infrastructure/URI"] = true,
+  ["Library/Std/Journal/Journal"] = true,
+  ["Library/Std/Journal/Template"] = true,
+  ["Library/Std/Page Templates/Page Template"] = true,
+  ["Library/Std/Page Templates/Quick Note"] = true,
+  ["Library/Std/Page Templates/Slash Template"] = true,
+  ["Library/Std/Slash Commands/Slash"] = true,
+  ["Library/Std/Slash Templates/caution-admonition"] = true,
+  ["Library/Std/Slash Templates/code"] = true,
+  ["Library/Std/Slash Templates/danger-admonition"] = true,
+  ["Library/Std/Slash Templates/data"] = true,
+  ["Library/Std/Slash Templates/func"] = true,
+  ["Library/Std/Slash Templates/hr"] = true,
+  ["Library/Std/Slash Templates/important-admonition"] = true,
+  ["Library/Std/Slash Templates/lua-command"] = true,
+  ["Library/Std/Slash Templates/lua-query"] = true,
+  ["Library/Std/Slash Templates/lua-slash-command"] = true,
+  ["Library/Std/Slash Templates/note-admonition"] = true,
+  ["Library/Std/Slash Templates/query"] = true,
+  ["Library/Std/Slash Templates/success-admonition"] = true,
+  ["Library/Std/Slash Templates/table"] = true,
+  ["Library/Std/Slash Templates/tag-schema"] = true,
+  ["Library/Std/Slash Templates/tip-admonition"] = true,
+  ["Library/Std/Slash Templates/tpl"] = true,
+  ["Library/Std/Slash Templates/warning-admonition"] = true,
+  ["Library/Std/Themes/SilverBullet Dark"] = true,
+  ["Library/Std/Themes/SilverBullet Light"] = true,
+  ["Library/Std/Widgets/Building Interfaces"] = true,
+  ["Library/Std/Widgets/Embed"] = true,
+  ["Library/Std/Widgets/Inputs"] = true,
+  ["Library/Std/Widgets/Inputs/Collections"] = true,
+  ["Library/Std/Widgets/Inputs/Completion"] = true,
+  ["Library/Std/Widgets/Inputs/Menus"] = true,
+  ["Library/Std/Widgets/Inputs/Scalar"] = true,
+  ["Library/Std/Widgets/Inputs/Schema"] = true,
+  ["Library/Std/Widgets/Object Form"] = true,
+  ["Library/Std/Widgets/Widgets"] = true,
+}
+
+local documents = {
+  ["Library/Std/Plugs/editor.plug.js"] = true,
+  ["Library/Std/Plugs/emoji.plug.js"] = true,
+  ["Library/Std/Plugs/image-viewer.plug.js"] = true,
+  ["Library/Std/Plugs/index.plug.js"] = true,
+  ["Library/Std/Plugs/object-graph.plug.js"] = true,
+  ["Library/Std/Plugs/sync.plug.js"] = true,
+}
+
+-- Remove the leading "-- " on a line to omit that page in your queries.
+local omit = {
+  -- ["Library/Index Sources"] = true,
+  -- ["Journal/2026-11-19"] = true,
+  -- ["Library/Config"] = true,
+}
+
+-- A missing source is unknown. Leave it out of page-based results.
+function myIndexSource(name, kind)
+  if type(name) ~= "string" or name == "" then return false end
+  if kind == "document" then return not documents[name] end
+  return not bundled[name] and not omit[name]
+end
+```
