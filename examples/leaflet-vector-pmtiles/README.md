@@ -29,6 +29,14 @@ Open [the local map](http://127.0.0.1:8080/). Click the Ferry Building marker, c
 
 A Chromium check confirmed range responses, rendered road and water features, and a working Leaflet popup before and after dragging and zooming. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via [Protomaps](https://protomaps.com/).
 
+## Estimate the extra download
+
+If you already serve Leaflet, the vector dependencies here add about **494 KiB** with gzip. The MapLibre main module accounts for 299 KiB, its worker 148 KiB and its CSS 10 KiB. The adapter, style, PMTiles and fflate account for the remaining 37 KiB.
+
+This is an estimate for these exact imports. To repeat it, load the page with an empty browser cache, list the unique JS, MJS and CSS files requested under `node_modules`, exclude Leaflet itself, and gzip each file separately at level 9. Include the worker even though the page never imports it directly. The estimate excludes application code, images and map data. A bundled build may have different compression and tree shaking.
+
+If the download is too large and you have pre-rendered raster tiles, [Leaflet’s tile layer](https://leafletjs.com/reference.html#tilelayer) can display them without the vector renderer. That requires a raster source and gives up local vector styling.
+
 ## Optional coffee
 
 If this example saved you time, a coffee is entirely optional.

@@ -21,6 +21,20 @@ In Obsidian 1.15.1 with TaskNotes 5.2.0 on macOS, I used windows 510, 690 and 11
 
 At 510 pixels both names fit on three lines each in both dialogs. Saving, reopening and saving again preserved the two links and file contents.
 
+## Widen the two-pane dialog
+
+To make more room for all the fields, append this rule to the same snippet. Change `1200px` to your preferred width.
+
+```css
+@media (min-width: 900px) {
+  .tasknotes-plugin.minimalist-task-modal.split-layout-enabled > .modal {
+    --tn-modal-split-width: 1200px;
+  }
+}
+```
+
+TaskNotes 5.2.0 uses this variable for the expanded two-pane create and edit dialogs. It still limits the dialog to the available space. In a 1440 px window the edit dialog grew from 960 to 1200 px. The left pane grew from 502 to 628 px, enough to fit each name above on two lines. The single-column layout at 690 and 510 px stayed the same. To go back to the original width, remove just this block.
+
 ## Optional coffee
 
 If this example saved you time, a coffee is entirely optional.
