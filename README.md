@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Browse pages only in SilverBullet](examples/silverbullet-pages-tree) | Keep attachments in place and out of the navigation tree and its search results. |
 | [Resize email images in SunEditor](examples/suneditor-fluid-images) | Keep drag handles and save a percentage width for a responsive table. |
 | [Test multiline changes with StrykerJS](examples/stryker-overlap) | Check mutations that overlap edits across several files in one run. |
 | [Leaflet with vector PMTiles](examples/leaflet-vector-pmtiles) | Keep Leaflet controls and popups over a Protomaps vector basemap. |
