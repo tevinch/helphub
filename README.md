@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Keep a hashed Wasm file and its ES module in sync](examples/esbuild-wasm-url) | Let esbuild name the binary and the importing entry in the same build. |
 | [Filter SilverBullet queries by source](examples/silverbullet-index-sources) | Keep local pages, tags and documents while excluding the paths bundled with version 3.0.1. |
 | [Dim PDF pages in Firefox with PDF.js](examples/pdfjs-page-light) | Adjust page brightness or invert the paper in a separate local reader while keeping the toolbar unchanged. |
 | [Share one status region for dnd kit sorting](examples/dnd-kit-shared-announcements) | Report keyboard, mouse and touch moves through the same accessible status message. |
