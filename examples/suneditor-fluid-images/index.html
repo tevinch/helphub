@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag an image and save its width as a percentage</title>
+<link rel="stylesheet" href="./node_modules/suneditor/dist/suneditor.min.css">
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; color: #183a3e; margin: 2rem auto; max-width: 46rem; padding: 0 1rem; }
+  h1 { font-size: 1.5rem; }
+  button.action { font: inherit; color: white; background: #126464; border: 0; border-radius: .4rem; padding: .35rem .8rem; cursor: pointer; }
+  iframe { display: block; max-width: 100%; height: 20rem; border: 1px solid #b3c4c4; margin-bottom: 1rem; }
+  #output { box-sizing: border-box; width: 100%; }
+</style>
+
+<h1>Save an image at the width you dragged it to</h1>
+<p>Click the illustration and drag a corner. Save, then compare the same message at two widths. The draft stays in this tab.</p>
+<textarea id="editor"><p>Join us on Saturday for the harbor walk.</p></textarea>
+<p>
+  <button class="action" id="save" disabled>Save draft</button>
+  <button class="action" id="load" disabled>Reload saved draft</button>
+</p>
+<output id="result">Loading the sample image…</output>
+<details>
+  <summary>Raw draft HTML</summary>
+  <textarea id="output" rows="5" readonly aria-label="Raw draft HTML"></textarea>
+</details>
+<h2>Wide</h2>
+<iframe title="Wide preview" width="640" sandbox></iframe>
+<h2>Narrow</h2>
+<iframe title="Narrow preview" width="320" sandbox></iframe>
+
+<script src="./node_modules/suneditor/dist/suneditor.min.js"></script>
+<script>
+  const editor = SUNEDITOR.create('#editor', {
+    plugins: [SUNEDITOR.plugins.image],
+    buttonList: [['undo', 'redo', 'image']],
+    height: '360px',
+    events: {
+      onChange({ data }) {
+        if (!data.includes('harbor.png') || !save.disabled) return
+        save.disabled = false
+        result.textContent = 'Ready to resize.'
+      }
+    },
+    image: {
+      canResize: true,
+      showHeightInput: true,
+      percentageOnlySize: false,
+      defaultWidth: '50%',
+      defaultHeight: 'auto'
+    }
+  })
+
+  const save = document.querySelector('#save')
+  const load = document.querySelector('#load')
+  const output = document.querySelector('#output')
+  const result = document.querySelector('#result')
+
+  // Each preview uses a copy. Leave the editable draft and its size metadata intact.
+  save.onclick = () => {
+    output.value = editor.$.html.get()
+    const copy = document.createElement('template')
+    copy.innerHTML = output.value
+    const widths = []
+    for (const box of copy.content.querySelectorAll('div.se-image-container')) {
+      widths.push(box.style.width || 'no wrapper width')
+      const figure = box.querySelector('figure')
+      if (figure) figure.style.margin = '0'
+    }
+    result.textContent = 'Saved image widths: ' + (widths.join(', ') || 'no images')
+    for (const frame of document.querySelectorAll('iframe')) {
+      frame.srcdoc = `<!doctype html>
+        <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
+        <body style="margin:0">
+        <table role="presentation" style="width:100%;table-layout:fixed;border-collapse:collapse">
+          <tr><td style="padding:0">${copy.innerHTML}</td></tr>
+        </table>`
+    }
+    load.disabled = false
+  }
+
+  load.onclick = () => {
+    editor.$.html.set(output.value)
+    result.textContent = 'Reloaded. Select the image and try another drag.'
+  }
+
+  // Generate a local 2:1 illustration so the demo works without hosting an image.
+  const canvas = document.createElement('canvas')
+  canvas.width = 640
+  canvas.height = 320
+  const ctx = canvas.getContext('2d')
+  ctx.fillStyle = '#ffdfb8'
+  ctx.fillRect(0, 0, 640, 320)
+  ctx.fillStyle = '#fa8550'
+  ctx.beginPath()
+  ctx.arc(450, 188, 88, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.fillStyle = '#186677'
+  ctx.fillRect(0, 201, 640, 119)
+  ctx.fillStyle = '#fff8eb'
+  ctx.fill(new Path2D('M130 188 L238 48 L238 188 Z M251 188 L251 79 L317 188 Z M109 213 L331 213 L298 242 L138 242 Z'))
+  canvas.toBlob(blob => {
+    const sample = new File([blob], 'harbor.png', { type: 'image/png' })
+    editor.$.plugins.image.submitFile([sample])
+  })
+</script>
+</html>

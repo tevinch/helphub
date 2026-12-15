@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Resize email images in SunEditor](examples/suneditor-fluid-images) | Keep drag handles and save a percentage width for a responsive table. |
 | [Test multiline changes with StrykerJS](examples/stryker-overlap) | Check mutations that overlap edits across several files in one run. |
 | [Leaflet with vector PMTiles](examples/leaflet-vector-pmtiles) | Keep Leaflet controls and popups over a Protomaps vector basemap. |
 | [Export a table of contents with Trilium Markdown](examples/trilium-markdown-contents) | Generate a nested heading list that stays in the exported note. |
