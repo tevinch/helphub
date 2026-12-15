@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Share one status region for dnd kit sorting](examples/dnd-kit-shared-announcements) | Report keyboard, mouse and touch moves through the same accessible status message. |
 | [Complete thmtools environments with VimTeX](examples/vimtex-thmtools) | Use the declared names from the saved preamble in begin and end completions. |
 | [Insert PDF backgrounds in Xournal++](examples/xournal-pdf-order) | Pick an ordered page list once and keep existing annotations on their original pages. |
 | [Browse pages only in SilverBullet](examples/silverbullet-pages-tree) | Keep attachments in place and out of the navigation tree and its search results. |

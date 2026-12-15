@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reorder cards with a shared status message</title>
+<style>
+  body { max-width: 35rem; margin: 2rem auto; padding: 0 1rem; color: #162e43; font: 17px/1.55 system-ui, sans-serif; }
+  h1 { font-size: 1.6rem; }
+  ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  @media (max-width: 30rem) { ol { grid-template-columns: 1fr; } }
+  li { background: #e5edf2; border-radius: .5rem; }
+  li[data-target=true] { outline: 3px dashed #12604c; }
+  button { width: 100%; border: 1px solid #37567b; border-radius: .5rem; padding: 1.35rem; color: inherit; font: inherit; background: white; touch-action: none; cursor: grab; }
+  button[aria-pressed=true] { background: #c3f1e3; cursor: grabbing; }
+  button:focus-visible { outline: 3px solid #2457e0; outline-offset: 3px; }
+  [role=status] { min-height: 1.55em; font-weight: 600; color: #12604c; }
+</style>
+<h1>Arrange the trip notes</h1>
+<div id="app"></div>
+<script src="./demo.js"></script>
+</html>
