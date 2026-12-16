@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Search a Hugo manual directly from disk](examples/hugo-offline-search) | Keep Hugo’s search client and load index chunks from a local folder or an HTTP server. |
 | [Reject one invalid pair of keyword arguments](examples/mypy-exclude-pair) | Use two mypy overloads to flag the forbidden call and accept the other three cases. |
 | [Read Zig diagnostics in compile-mode with colors](examples/compile-mode-zig-colors) | Stop progress redraws, jump to compiler errors and rerun with the original arguments. |
 | [Miniforge and UniGetUI](examples/miniforge-unigetui) | Identify the base interpreter and check which packages conda already manages. |

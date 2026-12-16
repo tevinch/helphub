@@ -1,0 +1,7 @@
+baseURL = "https://example.org/manual/"
+relativeURLs = true
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+[search]
+  enable = true
+  fragments = true
+  chunkSize = 256

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>{{ .Title }}</title>
+{{ with site.SearchClient }}
+  {{/* Request the original client from Hugo. Use the classic bundle below. */}}
+  {{ $client := .RelPermalink }}
+  <script src="/_search/manual.js" data-home="{{ site.Home.RelPermalink }}" defer></script>
+  <form id="lookup">
+    <label>Find <input name="query" type="search" required></label>
+    <button>Search</button>
+  </form>
+  <p id="status" role="status"></p>
+  <ul id="results"></ul>
+{{ end }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+</html>
