@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Give each missing ID its own group in dplyr](examples/dplyr-missing-ids) | Keep known IDs together and count every unidentified observation separately. |
 | [Show Noice completions only while typing a colon command](examples/noice-command-menu) | Keep automatic suggestions below a floating command line and the native popup in Insert mode. |
 | [Run newer Dagster hosts with an older code location](examples/dagster-host-first) | Check that a webserver and daemon can queue and run jobs in a separate environment. |
 | [Search a Hugo manual directly from disk](examples/hugo-offline-search) | Keep Hugo’s search client and load index chunks from a local folder or an HTTP server. |
