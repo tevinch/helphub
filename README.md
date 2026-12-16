@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Render separate MDX trees from one TypeScript program](examples/typedoc-shared-program) | Use TypeDoc once per workspace and keep package guides alongside each versioned API directory. |
 | [Give Nuxt UI tree items their own context actions](examples/nuxt-tree-menu) | Use the clicked row for menu actions while keeping selection, rendering and arrow keys intact. |
 | [Check which uv reads S2FFT build settings](examples/uv-build-variables) | Verify the interpreter and the so3 build variable in a temporary offline environment. |
 | [Preview pipx manifest changes before pruning](examples/pipx-sync-preview) | Inspect planned installs, pinned tools and conditional removals in a read-only JSON report. |
