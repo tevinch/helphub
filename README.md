@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Check which uv reads S2FFT build settings](examples/uv-build-variables) | Verify the interpreter and the so3 build variable in a temporary offline environment. |
 | [Preview pipx manifest changes before pruning](examples/pipx-sync-preview) | Inspect planned installs, pinned tools and conditional removals in a read-only JSON report. |
 | [Read a FreshRSS feed through a chosen date](examples/freshrss-through-date) | Add a shortcut beside each Received date in the oldest-first feed view. |
 | [Inspect page changes in SilverBullet](examples/silverbullet-event-data) | Log the event table and see the current and previous page names, including the first load. |
