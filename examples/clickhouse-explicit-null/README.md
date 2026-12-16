@@ -2,6 +2,26 @@
 
 When a patch says `city = NULL`, you may want to delete the previous city. [CoalescingMergeTree](https://clickhouse.com/docs/engines/table-engines/mergetree-family/coalescingmergetree) keeps the last non-null value for each column. A bare SQL null would bring back London.
 
+## Keep the original data types
+
+If you have dates, numbers and booleans, [typed.sql](typed.sql) uses the same rule for all four types, including strings. Add one `Nullable(Bool)` flag per field that can be cleared. You can also apply this to an existing nullable column. A missing flag reads as false in the view.
+
+| Intent | Value sent | Clear flag sent |
+| --- | --- | --- |
+| Keep | `NULL` | `NULL` |
+| Clear | `NULL` | `true` |
+| Set | Actual value | `false` |
+
+Read through a view over `FINAL`, for example `if(score_clear, NULL, score) AS current_score`. Always write the flag with its field. If a writer sends a value alone after a clear, that value stays hidden. The old value can still be present in the underlying table. This is a logical clear and provides no data erasure. Keep writes for the same key in order.
+
+```sh
+clickhouse local --tmp --queries-file typed.sql
+```
+
+In ClickHouse Local 26.11.22.26, changing just the name after a clear kept the other four fields null. Setting them again returned an empty string, false, zero and 1970-01-01. The same checks passed with forced merges in a separate scratch run.
+
+## Alternative for a string field
+
 For a string field, reserve SQL null for an omitted field and use a one-byte prefix for every supplied string. This makes the empty stored string available to mean “clear”.
 
 | Incoming field | Stored patch | Result after reading |

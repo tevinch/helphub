@@ -4,6 +4,8 @@ Keep Neovim's native Insert-mode completion menu and your existing `CmdlineChang
 
 This workaround uses experimental `vim.ui_attach()` and [Noice's internal popup handlers](https://github.com/folke/noice.nvim/blob/v4.10.0/lua/noice/ui/popupmenu/init.lua). The tested combination is Neovim 0.13.0, Noice v4.10.0 and nui.nvim 0.4.0. Recheck after upgrades.
 
+**Before you try this:** A [user reported](https://github.com/folke/noice.nvim/discussions/1246#discussioncomment-20440928) terminal flicker when opening and closing the prompt, cursor jumps with smooth movement in Neovide, and a scrollbar that stayed visible as the list shrank. The embedded UI check below doesn't cover those effects. If you see them, remove the `require("colon_menu")` line, restore your previous Noice options and restart Neovim. Keep any completion hook you already had.
+
 ## Add it to your configuration
 
 1. Save `colon.lua` as `lua/colon_menu.lua` in your Neovim config directory.

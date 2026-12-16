@@ -2,6 +2,8 @@
 
 Open a page directly from a folder, search for a term and follow the result to the matching section in another file. The same folder works on an HTTP server. Hugo still builds the index and runs the query through its own [search client](https://gohugo.io/methods/site/searchclient/).
 
+**Build requirements.** This recipe needs a post-build step and ships a second copy of the index. It won't fit a theme that has to work with a plain `hugo` build. For the client alone, [Hugo can already produce a classic script](https://github.com/gohugoio/hugo/issues/15721#issuecomment-7761817941) with `js.Build`, `format = "iife"` and `site.SearchClient` in `importContext`. The separate issue for offline use is how to load the JSON chunks from disk.
+
 ## Try the two-page example
 
 Use Hugo 0.172.3, Node 24 and npm. Run these commands here in a clean copy.
