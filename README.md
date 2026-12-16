@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Reject one invalid pair of keyword arguments](examples/mypy-exclude-pair) | Use two mypy overloads to flag the forbidden call and accept the other three cases. |
 | [Read Zig diagnostics in compile-mode with colors](examples/compile-mode-zig-colors) | Stop progress redraws, jump to compiler errors and rerun with the original arguments. |
 | [Miniforge and UniGetUI](examples/miniforge-unigetui) | Identify the base interpreter and check which packages conda already manages. |
 | [Enlarge article text in Obsidian Web Clipper Reader](examples/clipper-reader-size) | Keep the text controls working at half zoom or hide the chapter list at normal zoom. |
