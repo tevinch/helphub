@@ -1,0 +1,10 @@
+<?php if (FreshRSS_Context::$sort === 'id' && FreshRSS_Context::$order === 'ASC'):
+    $day = date('Y-m-d', $this->entry->dateAdded(raw: true));
+    $cutoff = 'date:/' . $day;
+    $existing = FreshRSS_Context::$search->toString();
+    $through = $existing === '' ? $cutoff :
+        FreshRSS_Context::$search->enforce(new FreshRSS_Search($cutoff))->toString();
+?>
+    <a href="<?= Minz_Url::display(Minz_Request::modifiedCurrentRequest(['search' => $through])) ?>"
+        title="Received through <?= $day ?>" aria-label="Received through <?= $day ?>">|&gt;&gt;</a>
+<?php endif; ?>
