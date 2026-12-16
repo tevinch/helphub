@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Browse one folder at a time to open a marimo notebook](examples/marimo-pick-file) | Choose a trusted local file through a directory link and pass its path to marimo edit. |
 | [Localize Bits UI calendar messages](examples/bits-calendar-messages) | Keep one live update per selection and preserve the built-in date formatting. |
 | [Type a class-based decorator with and without parentheses](examples/typed-decorator) | Preserve function and method signatures in Pyright with a callable instance. |
 | [Share math macros across Djot and CommonMark](examples/pandoc-shared-macros) | Expand formulas with a Pandoc Lua filter and keep native Word equations and MathML. |
