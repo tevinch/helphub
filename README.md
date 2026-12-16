@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Preview pipx manifest changes before pruning](examples/pipx-sync-preview) | Inspect planned installs, pinned tools and conditional removals in a read-only JSON report. |
 | [Read a FreshRSS feed through a chosen date](examples/freshrss-through-date) | Add a shortcut beside each Received date in the oldest-first feed view. |
 | [Inspect page changes in SilverBullet](examples/silverbullet-event-data) | Log the event table and see the current and previous page names, including the first load. |
 | [Give each missing ID its own group in dplyr](examples/dplyr-missing-ids) | Keep known IDs together and count every unidentified observation separately. |
