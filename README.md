@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Localize Bits UI calendar messages](examples/bits-calendar-messages) | Keep one live update per selection and preserve the built-in date formatting. |
 | [Type a class-based decorator with and without parentheses](examples/typed-decorator) | Preserve function and method signatures in Pyright with a callable instance. |
 | [Share math macros across Djot and CommonMark](examples/pandoc-shared-macros) | Expand formulas with a Pandoc Lua filter and keep native Word equations and MathML. |
 | [Render separate MDX trees from one TypeScript program](examples/typedoc-shared-program) | Use TypeDoc once per workspace and keep package guides alongside each versioned API directory. |

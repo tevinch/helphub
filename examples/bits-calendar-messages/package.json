@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "@internationalized/date": "3.12.4",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "bits-ui": "2.24.1",
+    "playwright": "1.66.0",
+    "svelte": "5.60.2",
+    "vite": "8.4.2"
+  }
+}
