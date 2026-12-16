@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "test": "node check.mjs"
+  },
+  "dependencies": {
+    "@blocknote/code-block": "0.58.0",
+    "@blocknote/core": "0.58.0",
+    "playwright": "1.66.0",
+    "shiki": "4.6.1",
+    "vite": "8.4.2"
+  }
+}
