@@ -1,0 +1,10 @@
+{{ with .Params.colorScheme }}
+  {{ $name := lower (printf "%v" .) }}
+  {{ if findRE "^[a-z0-9-]+$" $name }}
+    {{ with resources.Get (printf "css/schemes/%s.css" $name) }}
+      {{ $alg := site.Params.fingerprintAlgorithm | default "sha512" }}
+      {{ $css := . | resources.Minify | resources.Fingerprint $alg }}
+      <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+    {{ end }}
+  {{ end }}
+{{ end }}
