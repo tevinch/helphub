@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sample Excalidraw exports</title>
+<script>window.EXCALIDRAW_ASSET_PATH = '/'</script>
+<script type="module">
+  import { convertToExcalidrawElements, exportToBlob, exportToSvg } from '@excalidraw/excalidraw'
+  import '@excalidraw/excalidraw/index.css'
+
+  window.makeExport = async (wide, format) => {
+    function box(x, y, color) {
+      return {
+        type: 'rectangle', x, y, width: 210, height: 210, roughness: 0,
+        strokeWidth: 2, strokeColor: color, fillStyle: 'solid', backgroundColor: color
+      }
+    }
+    const elements = convertToExcalidrawElements([
+      box(0, 0, '#d02025'),
+      { type: 'text', x: wide ? 820 : 0, y: wide ? 70 : 870, fontSize: 42, text: 'Stage 02' },
+      box(wide ? 1620 : 0, wide ? 0 : 1620, '#154ed4')
+    ])
+    const options = {
+      elements,
+      files: {},
+      appState: { exportBackground: true, viewBackgroundColor: '#ffffff', exportEmbedScene: false },
+      exportPadding: 28
+    }
+    if (format === 'svg') {
+      const svg = await exportToSvg(options)
+      return new XMLSerializer().serializeToString(svg)
+    }
+    const blob = await exportToBlob({ ...options, mimeType: 'image/png' })
+    return Array.from(new Uint8Array(await blob.arrayBuffer()))
+  }
+</script>
