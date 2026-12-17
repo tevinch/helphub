@@ -1,0 +1,15 @@
+{
+  "metadata": [
+    {
+      "src": [{ "files": ["src/bin/Debug/netstandard2.1/Example.dll"] }],
+      "dest": "api",
+      "outputFormat": "mref",
+      "disableGitFeatures": true
+    }
+  ],
+  "build": {
+    "content": [{ "files": ["api/*.yml"] }],
+    "template": ["default", "modern"],
+    "output": "_site"
+  }
+}

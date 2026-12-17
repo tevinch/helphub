@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Show C# parameter and return attributes in DocFX](examples/docfx-attribute-notes) | Keep the original XML comments and display the extracted attribute types in the generated HTML. |
 | [Keep edge lengths separate from adjacency in pyunicorn](examples/pyunicorn-link-lengths) | Inspect named edge attributes and compare shortest paths by hops and by distance. |
 | [Fit an Excalidraw drawing on one PDF page](examples/excalidraw-print-sheet) | Print a wide or tall SVG or PNG export locally with a choice of page sizes. |
 | [Create a smaller Jailer model for a presentation](examples/jailer-table-subset) | Select tables across schemas and retain custom joins without rescanning the database. |

@@ -1,0 +1,5 @@
+/api/
+/_site/
+/node_modules/
+/src/bin/
+/src/obj/
