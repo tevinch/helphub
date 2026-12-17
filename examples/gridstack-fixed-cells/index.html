@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fixed cell widths with GridStack</title>
+<style>
+  body { font: 16px system-ui; margin: 1rem; color: #203347 }
+  .panel { width: 650px; max-width: 100%; overflow-x: auto; background: #fff1ca; }
+  .panel > .grid-stack {
+    width: clamp(100px, round(down, 100%, 100px), 2400px);
+    background: #e3edf5;
+  }
+  .grid-stack-item-content {
+    background: #285e87; color: white; border-radius: 6px;
+    display: grid; place-items: center;
+  }
+  label { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 }
+</style>
+<h1>100 px dashboard cells</h1>
+<label>Panel width <input id="width" type="range" min="80" max="2500" value="650">
+  <output for="width">650px</output></label>
+<p>Drag either tile or resize it from its lower right corner. Gold marks the unused space.</p>
+<div class="panel"><div class="grid-stack"></div></div>
+<script type="module">
+  import { GridStack } from 'gridstack';
+  import 'gridstack/dist/gridstack.min.css';
+
+  const grid = GridStack.init({
+    cellHeight: 80,
+    animate: false,
+    columnOpts: { columnWidth: 100, columnMax: 24, layout: 'move' },
+    margin: 4,
+    alwaysShowResizeHandle: true
+  });
+  grid.addWidget({ id: 'one', x: 0, y: 0, w: 1, h: 1, content: 'Sales' });
+  grid.addWidget({ id: 'two', x: 4, y: 0, w: 2, h: 1, content: 'Traffic' });
+
+  document.querySelector('#width').addEventListener('input', event => {
+    const width = event.target.value + 'px';
+    document.querySelector('.panel').style.width = width;
+    document.querySelector('output').value = width;
+  });
+</script>
+</html>
