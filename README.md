@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Check when JSON Server saves your edits](examples/json-server-writes) | Test disk writes, restarts and stale editor saves with a disposable JSON file. |
 | [Read a patch in BlockNote](examples/blocknote-patch) | Highlight added and deleted lines, normalize language aliases and preserve existing code blocks. |
 | [Browse one folder at a time to open a marimo notebook](examples/marimo-pick-file) | Choose a trusted local file through a directory link and pass its path to marimo edit. |
 | [Localize Bits UI calendar messages](examples/bits-calendar-messages) | Keep one live update per selection and preserve the built-in date formatting. |
