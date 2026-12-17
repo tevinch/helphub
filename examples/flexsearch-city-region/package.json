@@ -1,0 +1,1 @@
+{"name":"city-search-example","private":true,"type":"module","scripts":{"test":"node check.mjs"},"dependencies":{"flexsearch":"0.8.212"}}
