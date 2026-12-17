@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bottom toolbar with upward overflow</title>
+  <style>
+    body { font: 16px/1.5 system-ui; color: #262a3b; margin: 2rem auto; width: min(880px, 94%); }
+    section { width: min(290px, 100%); margin: 1rem auto; }
+    section.wide { width: 100%; }
+    #editor { border: 1px solid #ccc; min-height: 190px; }
+  </style>
+  <h1>Bottom toolbar</h1>
+  <p>Select a word. Open the three dots below it and choose Bold.</p>
+  <button hidden id="apply">Apply to existing overflow</button>
+  <button id="size">Toggle width</button>
+  <a href="?rtl">Right to left</a>
+  <a href="?">Left to right</a>
+  <section>
+    <div id="editor"><p>First paragraph.</p><p>Second paragraph.</p></div>
+    <div id="bar"></div>
+  </section>
+  <script type="module" src="./main.js"></script>
+</html>

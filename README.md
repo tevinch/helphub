@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Open the CKEditor 5 overflow menu above a bottom toolbar](examples/ckeditor-overflow-above) | Keep automatic grouping and change the direction of the extra commands. |
 | [Review every .orig pair in one Delta view](examples/delta-orig-pairs) | Compare nested backup files with their siblings in a single PowerShell pipeline. |
 | [Check when JSON Server saves your edits](examples/json-server-writes) | Test disk writes, restarts and stale editor saves with a disposable JSON file. |
 | [Read a patch in BlockNote](examples/blocknote-patch) | Highlight added and deleted lines, normalize language aliases and preserve existing code blocks. |
