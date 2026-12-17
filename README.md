@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Keep edge lengths separate from adjacency in pyunicorn](examples/pyunicorn-link-lengths) | Inspect named edge attributes and compare shortest paths by hops and by distance. |
 | [Fit an Excalidraw drawing on one PDF page](examples/excalidraw-print-sheet) | Print a wide or tall SVG or PNG export locally with a choice of page sizes. |
 | [Create a smaller Jailer model for a presentation](examples/jailer-table-subset) | Select tables across schemas and retain custom joins without rescanning the database. |
 | [Open the CKEditor 5 overflow menu above a bottom toolbar](examples/ckeditor-overflow-above) | Keep automatic grouping and change the direction of the extra commands. |
