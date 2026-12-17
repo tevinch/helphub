@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Catch style typos and variant maps in styled-components](examples/styled-object-keys) | Check nested style objects and flag a whole variant dictionary at the interpolation site. |
 | [Show author initials in Delta blame](examples/delta-blame-initials) | Keep the short commit ID and free up room for source code. |
 | [Check concurrent label writes in ASReview](examples/asreview-project-writes) | Distinguish a shared task queue from writes to individual project databases. |
 | [Rank a city and its region together in FlexSearch](examples/flexsearch-city-region) | Put Vancouver, WA first for a state-specific query and keep aliases searchable. |

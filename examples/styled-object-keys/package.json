@@ -1,0 +1,19 @@
+{
+  "private": true,
+  "name": "checked-style-objects",
+  "type": "module",
+  "scripts": {
+    "test": "tsc && node output/check.js"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "styled-components": "6.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}
