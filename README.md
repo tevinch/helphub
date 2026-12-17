@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Trace request headers across Axios retries](examples/axios-retry-order) | Check when interceptors run and why an old value can survive a retry. |
 | [Check an interrupted LanceDB append](examples/lancedb-interrupted-append) | Verify committed rows and versions when one of two concurrent local writes fails. |
 | [Show C# parameter and return attributes in DocFX](examples/docfx-attribute-notes) | Keep the original XML comments and display the extracted attribute types in the generated HTML. |
 | [Keep edge lengths separate from adjacency in pyunicorn](examples/pyunicorn-link-lengths) | Inspect named edge attributes and compare shortest paths by hops and by distance. |
