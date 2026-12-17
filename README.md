@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Check concurrent label writes in ASReview](examples/asreview-project-writes) | Distinguish a shared task queue from writes to individual project databases. |
 | [Rank a city and its region together in FlexSearch](examples/flexsearch-city-region) | Put Vancouver, WA first for a state-specific query and keep aliases searchable. |
 | [Trace request headers across Axios retries](examples/axios-retry-order) | Check when interceptors run and why an old value can survive a retry. |
 | [Check an interrupted LanceDB append](examples/lancedb-interrupted-append) | Verify committed rows and versions when one of two concurrent local writes fails. |
