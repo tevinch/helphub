@@ -1,0 +1,74 @@
+/* Keep the collision box steady. Only its visible child handles clicks. */
+.choice-portal {
+  pointer-events: none;
+}
+
+.space {
+  display: flex;
+  flex-direction: column;
+  width: var(--radix-popover-trigger-width);
+  height: 200px;
+}
+
+.space[data-side="top"] {
+  justify-content: flex-end;
+}
+
+.results {
+  pointer-events: auto;
+  max-height: min(200px, var(--radix-popover-content-available-height, 200px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Comparison at ?natural and demo styling. */
+.natural {
+  width: var(--radix-popover-trigger-width);
+}
+
+body {
+  margin: 0;
+  background: #f1f6f4;
+  color: #10332d;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+  width: min(270px, 90vw);
+  margin: 248px auto 720px;
+}
+
+label, output, input, .results > * {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+}
+
+input {
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid #437268;
+  border-radius: 6px;
+}
+
+.results {
+  color: #10332d;
+  border-radius: 6px;
+  background: white;
+  box-shadow: 0 2px 9px #153d3628;
+}
+
+.results > * {
+  height: 36px;
+  border: 0;
+  background: none;
+  padding: 6px 12px;
+  text-align: left;
+  color: inherit;
+}
+
+.results button:hover, .results button:focus-visible {
+  background: #d5f4ed;
+  cursor: pointer;
+}
