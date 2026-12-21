@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Require a filter in Pydantic and JSON Schema](examples/pydantic-filter-schema) | Export the same rules for omitted, null and empty filters to a client validator. |
 | [Read the settled state after eventless transitions](examples/statemachine-eventless-path) | Trace the first entry and final active state of a synchronous python-statemachine event. |
 | [Check a return value and unexpected exceptions with Catch2](examples/catch2-one-call) | Call a method once and see how a wrong value differs from a thrown exception. |
 | [Keep GridStack cells 100 pixels wide](examples/gridstack-fixed-cells) | Fit whole columns into a responsive dashboard and keep drag and resize coordinates aligned. |
