@@ -1,0 +1,10 @@
+git:
+  diffRenderers:
+    - type: rawGit
+      name: Current context
+    - type: rawGit
+      name: Wide context
+      args: ["--unified=1000000"]
+keybinding:
+  universal:
+    cycleDiffRenderers: '<f8>'
