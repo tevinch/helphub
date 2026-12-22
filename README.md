@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Show square brackets literally in Spectre.Console](examples/spectre-literal-text) | Keep a coloured label while displaying messages and table cells as plain text. |
 | [Toggle full file context in Lazygit](examples/lazygit-full-context) | Widen a colored diff with F8 and restore the context size you picked. |
 | [Keep Radix suggestions on the same side while typing](examples/radix-popover-side) | Let the list shrink without losing collision handling on scroll and resize. |
 | [Require a filter in Pydantic and JSON Schema](examples/pydantic-filter-schema) | Export the same rules for omitted, null and empty filters to a client validator. |
