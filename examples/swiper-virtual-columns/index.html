@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Virtual columns in Swiper</title>
+  </head>
+  <body>
+    <main>
+      <p class="label">SWIPER / VIRTUAL SLIDES</p>
+      <h1>One index across rows</h1>
+      <p>Jump to an item, then resize the list. When the list is narrower than 640 pixels, it switches to one row.</p>
+      <form>
+        <label for="target">Item index</label>
+        <input id="target" type="number" min="0" max="10000" value="7317" required>
+        <button>Go</button>
+        <button id="last" type="button">Last item</button>
+      </form>
+      <section id="list" aria-label="Color samples"></section>
+      <footer>
+        <output></output>
+        <div>
+          <button id="prev">Previous</button>
+          <button id="next">Next</button>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

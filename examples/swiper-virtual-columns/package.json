@@ -1,0 +1,16 @@
+{
+  "name": "swiper-virtual-columns",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "vite build && node check.mjs"
+  },
+  "dependencies": {
+    "swiper": "14.5.0"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1",
+    "vite": "8.4.5"
+  }
+}
