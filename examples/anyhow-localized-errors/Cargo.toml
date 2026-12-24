@@ -1,0 +1,9 @@
+[package]
+name = "anyhow-localized-errors"
+version = "0.1.0"
+edition = "2021"
+publish = false
+default-run = "localized-errors"
+
+[dependencies]
+anyhow = "=1.0.105"
