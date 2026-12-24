@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Wrap a Vuetify alert action in narrow containers](examples/vuetify-alert-actions) | Move the optional button below the message when the alert runs out of room. |
 | [Keep a flat item index in Swiper](examples/swiper-virtual-columns) | Jump to the same item as a virtual list switches between one and two rows. |
 | [Show square brackets literally in Spectre.Console](examples/spectre-literal-text) | Keep a coloured label while displaying messages and table cells as plain text. |
 | [Toggle full file context in Lazygit](examples/lazygit-full-context) | Widen a colored diff with F8 and restore the context size you picked. |
