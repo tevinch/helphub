@@ -1,0 +1,62 @@
+;WITH
+selected AS (
+  SELECT log_line, logfmt2json(log_raw_text) AS fields, coalesce($1, 'plain') AS mode
+  FROM all_logs
+  WHERE log_line = log_msg_line() AND log_format = 'logfmt_log'
+),
+payload AS (
+  SELECT log_line, fields, mode, fields ->> '$.msg' AS message
+  FROM selected
+),
+nested AS (
+  SELECT log_line, fields, mode,
+    CASE mode
+      WHEN 'json' THEN
+        CASE WHEN json_valid(message) THEN
+          CASE WHEN json_type(message) IN ('object', 'array') THEN json(message) END
+        END
+      WHEN 'logfmt' THEN
+        CASE WHEN message REGEXP '^[ ]*(?:[A-Za-z0-9_.-]+=(?:"(?:[^"\\\r\n]|\\.)*"|[^[:space:]"=]*)(?: +|$))+$'
+          THEN logfmt2json(message)
+        END
+    END AS decoded
+  FROM payload
+),
+error_field AS (
+  SELECT log_line, fields, decoded,
+    CASE WHEN mode = 'logfmt' AND json_type(decoded, '$.err') = 'text'
+      THEN decoded ->> '$.err'
+    END AS error_text
+  FROM nested
+),
+suffix AS (
+  SELECT log_line, fields, decoded, error_text, instr(error_text, ': host=') AS split
+  FROM error_field
+),
+display AS (
+  SELECT log_line,
+    CASE
+      WHEN decoded IS NULL THEN fields
+      WHEN split > 1 AND substr(error_text, split + length(': host=')) REGEXP '^[A-Za-z0-9_.-]+$'
+        THEN json_set(fields, '$.msg', json_set(
+          decoded,
+          '$.err', json_object(
+            'msg', substr(error_text, 1, split - 1),
+            'host', substr(error_text, split + length(': host='))
+          )
+        ))
+      ELSE json_set(fields, '$.msg', json(decoded))
+    END AS document
+  FROM suffix
+)
+SELECT display.log_line, item.fullkey AS field, item.type AS kind,
+  CASE item.type
+    WHEN 'null' THEN 'null'
+    WHEN 'true' THEN 'true'
+    WHEN 'false' THEN 'false'
+    ELSE item.value
+  END AS value
+FROM display, json_tree(display.document) AS item
+WHERE item.parent IS NOT NULL
+  AND (item.type NOT IN ('object', 'array') OR item.value IN ('{}', '[]'))
+ORDER BY item.id

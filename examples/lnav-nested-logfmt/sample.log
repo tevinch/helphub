@@ -1,0 +1,8 @@
+time=2026-12-17T09:35:00Z level=info service=payments msg="Report ready" duration_ms=42
+ts=2026-12-17T09:44:00Z level=error component=worker container=report-worker msg="ts=2026-12-17T09:43:59Z level=warn user_id=908 err=\"upstream timeout: host=db-replica\" retries=3"
+time=2026-12-17T09:45:00Z level=info service=indexer msg="{\"attempts\":[2,4],\"ok\":false,\"details\":{\"cached\":true,\"note\":null}}"
+time=2026-12-17T09:46:00Z level=info service=reports msg="{\"broken\":"
+time=2026-12-17T09:47:00Z level=info service=storage msg="attempt=9 err=\"retry in a moment: host=db-replica extra words\""
+time=2026-12-17T09:48:00Z level=info service=reports msg="status=slow note=\"still running"
+time=2026-12-17T09:49:00Z level=info service=indexer msg="{\"empty_list\":[],\"empty_record\":{},\"labels\":[\"a\"]}"
+time=2026-12-17T09:50:00Z level=info service=indexer msg="7"
