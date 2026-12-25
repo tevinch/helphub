@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Type Tiptap’s static React node mappings](examples/tiptap-static-node-mapping) | Catch renamed nodes and misspelled attributes while rendering rich text on the server. |
 | [Retry selected Prefect deployments](examples/prefect-deployment-retries) | Give one schedule a retry policy while sharing the flow with other deployments. |
 | [Choose the error label for an Anyhow CLI](examples/anyhow-localized-errors) | Localize the failure label while keeping the error chain and a failing exit status. |
 | [Wrap a Vuetify alert action in narrow containers](examples/vuetify-alert-actions) | Move the optional button below the message when the alert runs out of room. |
