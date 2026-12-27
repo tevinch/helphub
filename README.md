@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Describe future string variants in Schemars](examples/schemars-open-enum) | Keep the serialized enum names in a JSON Schema that accepts new strings. |
 | [Keep data columns visible in TanStack Table](examples/tanstack-visible-columns) | Guard individual and bulk changes without locking one particular data column. |
 | [Export a Jupyter report from a saved marimo session](examples/marimo-saved-report) | Keep Markdown and results without running the notebook cells again. |
 | [Keep wallpaper colors out of Lazygit dotfiles](examples/lazygit-theme-files) | Load a generated palette beside a tracked configuration without rewriting it. |
