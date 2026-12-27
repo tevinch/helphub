@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Supply weekday labels to Vuetify date pickers](examples/vuetify-picker-weekdays) | Align custom labels with the calendar when a browser lacks locale data. |
 | [Copy article images with Eleventy installed in a subdirectory](examples/eleventy-site-root) | Keep the tools in a hidden folder and let images follow each page to its permalink. |
 | [Describe future string variants in Schemars](examples/schemars-open-enum) | Keep the serialized enum names in a JSON Schema that accepts new strings. |
 | [Keep data columns visible in TanStack Table](examples/tanstack-visible-columns) | Guard individual and bulk changes without locking one particular data column. |
