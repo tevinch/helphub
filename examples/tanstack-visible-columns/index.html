@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep one data column visible</title>
+<style>
+  body { font: 1rem/1.6 system-ui, sans-serif; margin: 3rem auto; max-width: 40rem; padding: 0 1rem; color: #153147 }
+  h1 { font-size: 1.5rem }
+  label, button { display: inline-block; margin: .4rem .75rem .4rem 0; text-transform: capitalize }
+  button { font: inherit; padding: .3rem .8rem }
+  table { border-collapse: collapse; width: 100%; text-align: left; margin-block: 1rem }
+  th, td { padding: .5rem; border-bottom: 1px solid #bad1dc }
+  th { background: #e6f3f8; text-transform: capitalize }
+</style>
+<h1>Keep one data column visible</h1>
+<p>Hide Name, show City, then hide Role. The last visible data column stays checked. Actions stays visible and does not count toward the minimum.</p>
+<fieldset><legend>Columns</legend></fieldset>
+<button id="hide">Keep minimum</button>
+<button id="show">Show all</button>
+<table aria-label="People"><thead><tr></tr></thead><tbody></tbody></table>
+<script type="module">
+  import { makeTable } from './table.js'
+  const { table, picker } = makeTable()
+  const inputs = new Map()
+  for (const { id } of picker()) {
+    const input = document.createElement('input')
+    input.type = 'checkbox'
+    input.addEventListener('change', table.getColumn(id).getToggleVisibilityHandler())
+    const label = document.createElement('label')
+    label.append(input, id)
+    document.querySelector('fieldset').append(label)
+    inputs.set(id, input)
+  }
+  document.querySelector('#hide').onclick = () => table.toggleAllColumnsVisible(false)
+  document.querySelector('#show').onclick = () => table.toggleAllColumnsVisible(true)
+  function cell(tag, content) {
+    const el = document.createElement(tag)
+    el.textContent = content
+    return el
+  }
+  function render() {
+    for (const { id, checked, disabled } of picker()) {
+      Object.assign(inputs.get(id), { checked, disabled })
+    }
+    document.querySelector('thead tr').replaceChildren(
+      ...table.getVisibleLeafColumns().map(c => cell('th', c.id))
+    )
+    document.querySelector('tbody').replaceChildren(...table.getRowModel().rows.map(row => {
+      const tr = document.createElement('tr')
+      tr.append(...row.getVisibleCells().map(c => cell('td', c.getValue())))
+      return tr
+    }))
+  }
+  table.atoms.columnVisibility.subscribe(render)
+  render()
+</script>
+</html>

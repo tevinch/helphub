@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Keep data columns visible in TanStack Table](examples/tanstack-visible-columns) | Guard individual and bulk changes without locking one particular data column. |
 | [Export a Jupyter report from a saved marimo session](examples/marimo-saved-report) | Keep Markdown and results without running the notebook cells again. |
 | [Keep wallpaper colors out of Lazygit dotfiles](examples/lazygit-theme-files) | Load a generated palette beside a tracked configuration without rewriting it. |
 | [Inspect nested logfmt and JSON in lnav](examples/lnav-nested-logfmt) | Read the focused log line as paths and values in the SQL view. |
