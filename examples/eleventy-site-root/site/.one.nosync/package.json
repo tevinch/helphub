@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@11ty/eleventy": "4.0.0-alpha.13"
+  },
+  "site": {
+    "title": "Field guide"
+  },
+  "scripts": {
+    "build": "cd .. && eleventy --input=. --config=.one.nosync/config.mjs --output=_site"
+  }
+}

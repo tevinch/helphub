@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Copy article images with Eleventy installed in a subdirectory](examples/eleventy-site-root) | Keep the tools in a hidden folder and let images follow each page to its permalink. |
 | [Describe future string variants in Schemars](examples/schemars-open-enum) | Keep the serialized enum names in a JSON Schema that accepts new strings. |
 | [Keep data columns visible in TanStack Table](examples/tanstack-visible-columns) | Guard individual and bulk changes without locking one particular data column. |
 | [Export a Jupyter report from a saved marimo session](examples/marimo-saved-report) | Keep Markdown and results without running the notebook cells again. |
