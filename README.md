@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Close a pdfmake table on each page in one layout](examples/pdfmake-page-borders) | Draw only the missing bottom rules while keeping the repeated header and original page breaks. |
 | [Keep multiline tracing messages and fields separate](examples/tracing-multiline-fields) | Indent diagnostics and give each structured field its own line. |
 | [Supply weekday labels to Vuetify date pickers](examples/vuetify-picker-weekdays) | Align custom labels with the calendar when a browser lacks locale data. |
 | [Copy article images with Eleventy installed in a subdirectory](examples/eleventy-site-root) | Keep the tools in a hidden folder and let images follow each page to its permalink. |
