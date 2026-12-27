@@ -1,0 +1,13 @@
+[package]
+name = "multiline-events"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "multiline-events"
+path = "main.rs"
+
+[dependencies]
+tracing = "=0.1.45"
+tracing-subscriber = "=0.3.24"
