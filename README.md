@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Export a Jupyter report from a saved marimo session](examples/marimo-saved-report) | Keep Markdown and results without running the notebook cells again. |
 | [Keep wallpaper colors out of Lazygit dotfiles](examples/lazygit-theme-files) | Load a generated palette beside a tracked configuration without rewriting it. |
 | [Inspect nested logfmt and JSON in lnav](examples/lnav-nested-logfmt) | Read the focused log line as paths and values in the SQL view. |
 | [Type Tiptap’s static React node mappings](examples/tiptap-static-node-mapping) | Catch renamed nodes and misspelled attributes while rendering rich text on the server. |
