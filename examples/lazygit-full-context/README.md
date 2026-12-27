@@ -1,5 +1,9 @@
 # Toggle between a normal Lazygit diff and the whole file
 
+On [Lazygit 0.69.0](https://github.com/jesseduffield/lazygit/blob/v0.69.0/docs/keybindings/Keybindings_en.md), try `&` in the diff view first. The [built-in toggle](https://github.com/jesseduffield/lazygit/pull/6400) shows the whole file. Press it again to return to the context size you chose with `{` or `}`.
+
+## F8 setup for Lazygit 0.68.0
+
 Press **F8** in the Files panel to widen the diff. Press **F8** again to get back to the context size you picked with `{` or `}`. Both views use Git's normal colored additions and deletions.
 
 ## Try it without changing your settings

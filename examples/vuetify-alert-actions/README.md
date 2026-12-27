@@ -2,7 +2,22 @@
 
 In Vuetify 4.4.2, `VAlert` puts `#append` in a separate column. A button in that column takes space from the message even when the alert sits in a narrow sidebar. Put the message and action together in `#text` to control how they share the alert's content width.
 
-## Run the example
+## Always put a short action below the message
+
+If the button can stay below the message at every width, a paragraph followed by a button in the text slot is enough. Vuetify’s `mt-2` adds space above the button. This version needs no custom CSS.
+
+```vue
+<VAlert title="Review pending" type="info" variant="tonal" role="group" aria-label="Review status">
+  <template #text>
+    <p role="status">{{ message }}</p>
+    <VBtn v-if="hasAction" class="mt-2" variant="outlined" @click="openDetails">Details</VBtn>
+  </template>
+</VAlert>
+```
+
+Keep your own message, condition and click handler. This uses the normal flow of the content slot. For a button that moves alongside the text when space allows, or a long label that needs to wrap, use the responsive version below.
+
+## Run the responsive example
 
 Use Node.js 22.12 or later. Run these commands from this directory.
 
@@ -13,7 +28,7 @@ npm run dev
 
 Open the local URL shown by Vite. Both alerts start with the same text, style and button. Narrow the window. The content-slot button moves below the message, and the append-slot button remains beside it. Try opening and closing the review details with the keyboard, then turn off **Show the optional action**. The message still fills the content area. Turn on **Always stack the action** to exercise the explicit stacked layout at desktop width.
 
-## Use the content slot
+## Let the button move when space runs out
 
 Keep your alert's `title`, `type` and `variant`. Move the message from `:text` into `#text` and put the optional `VBtn` beside it in the template. Leave your existing click handler or link on the button. This example uses a group for the alert shell and a text-only `status` region for the non-urgent message.
 

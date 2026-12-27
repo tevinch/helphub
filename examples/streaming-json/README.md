@@ -1,5 +1,7 @@
 # Streaming JSON recipes
 
+For a first HTTP stream, start with the [ijson examples for Requests and HTTPX](https://github.com/ICRAR/ijson/blob/3c6b910ddd43a9f08c0cefa81ff8f8f9fba5ec7d/README.rst#L690-L739). They show how to supply chunks from a streaming response. The recipes here also cover restart behavior, filtering and running statistics.
+
 Filter a large JSON array into a file, read JSON Lines, select two response branches, and calculate statistics without collecting every record. These examples use the existing public interfaces in [ijson 3.6.0](https://github.com/ICRAR/ijson/tree/v3.6.0).
 
 ## Run

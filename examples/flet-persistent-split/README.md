@@ -1,5 +1,9 @@
 # Resize Flet panes without losing scroll position
 
+Using Shadcn panels on [Flet 1.2.0](https://github.com/flet-dev/flet/issues/7095#issuecomment-8080319950)? Set [`ResizablePanel.size` and `content`](https://flet.dev/docs/controls/shadcnui/resizablepanel/) directly. For an 80/20 split, use `0.8` and `0.2`. The group’s `on_resize` reports the new sizes after a drag. The older `default_size` property is deprecated.
+
+## Row layout for Flet 1.1.4
+
 Keep the left and right containers mounted in the same Flet `Row`. Update their widths together when the divider moves or a preset is selected. Replace `details.content` when the right pane needs a new view. The left container keeps the same `ListView` and its scroll position.
 
 The [app](app.py) uses standard Flet controls. `ResizablePanel.default_size` sets the starting size of a Shadcn panel. This example implements the updateable layout with a `Row`, two `Container`s, and a `GestureDetector`. You can still put Shadcn controls inside those containers where your app already supports them.
