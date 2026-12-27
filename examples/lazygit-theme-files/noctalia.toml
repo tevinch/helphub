@@ -1,0 +1,3 @@
+[theme.templates.user.lazygit_palette]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/lazygit-palette.yml"
+output_path = "$XDG_CONFIG_HOME/lazygit/themes/noctalia.yml"

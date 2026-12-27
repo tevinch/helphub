@@ -1,0 +1,7 @@
+gui:
+  theme:
+    activeBorderColor: ["{{ colors.primary.default.hex }}", bold]
+    inactiveBorderColor: ["{{ colors.secondary.default.hex }}"]
+    selectedLineBgColor: ["{{ colors.surface_container_high.default.hex }}"]
+    unstagedChangesColor: ["{{ colors.error.default.hex }}"]
+    defaultFgColor: ["{{ colors.on_surface.default.hex }}"]

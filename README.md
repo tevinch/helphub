@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Keep wallpaper colors out of Lazygit dotfiles](examples/lazygit-theme-files) | Load a generated palette beside a tracked configuration without rewriting it. |
 | [Inspect nested logfmt and JSON in lnav](examples/lnav-nested-logfmt) | Read the focused log line as paths and values in the SQL view. |
 | [Type Tiptap’s static React node mappings](examples/tiptap-static-node-mapping) | Catch renamed nodes and misspelled attributes while rendering rich text on the server. |
 | [Retry selected Prefect deployments](examples/prefect-deployment-retries) | Give one schedule a retry policy while sharing the flow with other deployments. |
