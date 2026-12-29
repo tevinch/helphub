@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Share a Shiki theme with Mantine JsonViewer](examples/mantine-shiki-json) | Read colors from the active JSON grammar and keep the preview tree interactive. |
 | [Apply Toasty migrations in a separate binary](examples/toasty-migration-command) | Run pending SQLite migrations once and check the applied and skipped counts on a second run. |
 | [Clear a single column in a Bun update](examples/bun-null-column) | Write SQL NULL explicitly while retaining other assignments and leaving unrelated columns alone. |
 | [Route translation errors in TanStack Form v2](examples/tanstack-form-translations) | Show a summary for one multilingual editor and keep errors on individual fields elsewhere. |

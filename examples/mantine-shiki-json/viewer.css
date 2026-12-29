@@ -1,0 +1,12 @@
+[data-json-theme] .json-key { color: var(--json-key); }
+[data-json-theme] .json-bracket { color: var(--json-bracket); }
+[data-json-theme] .json-toggle { color: inherit; }
+
+[data-json-theme] .json-value[data-value-type="string"]  { color: var(--json-string); }
+[data-json-theme] .json-value[data-value-type="number"]  { color: var(--json-number); }
+[data-json-theme] .json-value[data-value-type="boolean"] { color: var(--json-boolean); }
+[data-json-theme] .json-value[data-value-type="null"]    { color: var(--json-null); }
+
+[data-json-theme] .json-row[data-hoverable]:hover {
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
+}
