@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Count Clang locations in Neovim quickfix](examples/nvim-make-locations) | Keep carets and source excerpts with their diagnostics and restore the usual parser after each build. |
 | [Ship only WOFF2 fonts with BlockNote math](examples/blocknote-woff2) | Trim KaTeX fallback URLs before Vite copies the fonts and compare both builds. |
 | [Preview sqlite-utils inserts against a copy](examples/sqlite-insert-preview) | Check new columns, defaults and constraint failures before importing into an existing table. |
 | [Serve a single package file with Nitro](examples/nitro-single-asset) | Expose one JavaScript file at the root in development and production while keeping the rest of the package private. |
