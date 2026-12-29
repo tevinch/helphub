@@ -1,6 +1,6 @@
 # Keep wallpaper colors out of your Lazygit dotfiles
 
-Keep preferences in `lazygit/config.yml`. Let Noctalia write just the palette to `lazygit/themes/noctalia.yml` and have Lazygit [read the two files in order](https://github.com/jesseduffield/lazygit/blob/v0.69.0/docs/Config.md#overriding-default-config-file-location). This uses one known path. There’s no directory scan.
+Keep preferences in `lazygit/config.yml`. Let Noctalia write just the palette to `lazygit/themes/noctalia.yml`. Pass only that path to Lazygit with `--override-config-file` (0.68+). Lazygit still finds your usual preferences, and the generated file stays out of the config editor. Thanks to [Stefan Haller](https://github.com/jesseduffield/lazygit/issues/6296#issuecomment-8147975656) for pointing out the flag. There’s no directory scan.
 
 ## Stop the write to the tracked file
 
@@ -11,18 +11,20 @@ Keep preferences in `lazygit/config.yml`. Let Noctalia write just the palette to
 
 ## Load the palette last
 
-On a standard Linux setup, wait until both files exist. Then run this in a Git repository.
+Once Noctalia has generated the palette, run this in a Git repository.
 
 ```sh
-dir="${XDG_CONFIG_HOME:-$HOME/.config}/lazygit"
-LG_CONFIG_FILE="$dir/config.yml,$dir/themes/noctalia.yml" lazygit
+theme="${XDG_CONFIG_HOME:-$HOME/.config}/lazygit/themes/noctalia.yml"
+lazygit --override-config-file "$theme"
 ```
 
-For repeated use, run `sh /path/to/themed.sh` from your project. [The launcher](themed.sh) appends the palette to an existing `LG_CONFIG_FILE` list if you have one. When the palette is absent or empty it starts Lazygit as usual. This matters because an explicitly listed missing file causes a startup error. Use paths without commas and adapt the base path if your main config lives elsewhere.
+For repeated use, run `sh /path/to/themed.sh` from your project. [The launcher](themed.sh) skips a missing or empty palette on the first run. It leaves an existing `LG_CONFIG_FILE` list alone. Avoid commas in the path, since Lazygit treats them as separators. If another integration already passes its own override files, add the palette to that list instead of passing the flag twice.
+
+The [override loads last](https://github.com/jesseduffield/lazygit/blob/v0.69.0/pkg/config/app_config.go#L1125-L1142), even after a repository's settings. Keep only the theme keys you want to override in the palette.
 
 Change the wallpaper again, then reopen Lazygit. The active border should follow the new primary color. Check `git diff -- path/to/lazygit/config.yml` in your dotfiles repo against the previous diff. The palette change should leave the tracked file alone. If a color looks unchanged, check for a more specific `gui.darkTheme` or `gui.lightTheme` setting.
 
-I checked Lazygit 0.69.0 in a terminal with two simulated palette outputs, including a repeated launch, a missing palette and a pre-existing file list. The border changed, the base options color stayed in effect and the tracked files stayed byte-for-byte identical. The Noctalia desktop steps follow the linked documentation. I didn't run a Noctalia desktop session.
+I checked Lazygit 0.69.0 in a terminal with two simulated palette outputs, including a repeated launch, a missing palette and a pre-existing file list. The edit menu listed both user files and omitted the palette. The border changed, the base options color stayed in effect and the tracked files stayed byte-for-byte identical. The Noctalia desktop steps follow the linked documentation. I didn't run a Noctalia desktop session.
 
 ## Optional coffee
 

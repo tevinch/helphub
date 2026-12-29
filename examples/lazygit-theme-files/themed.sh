@@ -1,11 +1,8 @@
 #!/bin/sh
 set -eu
 
-dir=${XDG_CONFIG_HOME:-"$HOME/.config"}/lazygit
-theme=$dir/themes/noctalia.yml
-
+theme=${XDG_CONFIG_HOME:-"$HOME/.config"}/lazygit/themes/noctalia.yml
 if [ -s "$theme" ]; then
-    LG_CONFIG_FILE="${LG_CONFIG_FILE:-$dir/config.yml},$theme"
-    export LG_CONFIG_FILE
+    exec lazygit --override-config-file "$theme" "$@"
 fi
 exec lazygit "$@"
