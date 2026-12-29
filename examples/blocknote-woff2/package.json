@@ -1,0 +1,26 @@
+{
+  "name": "blocknote-woff2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vite build && node check.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@blocknote/core": "0.59.0",
+    "@blocknote/react": "0.59.0",
+    "@blocknote/mantine": "0.59.0",
+    "@blocknote/math-block": "0.59.0",
+    "katex": "0.18.10",
+    "@mantine/core": "9.9.2",
+    "@mantine/hooks": "9.9.2",
+    "postcss": "8.5.35"
+  },
+  "devDependencies": {
+    "vite": "8.4.6",
+    "playwright": "1.66.1"
+  }
+}
