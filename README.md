@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Keep a D2 grid within the glob budget](examples/d2-grid-defaults) | Place the wildcard after explicit cell colors and check all 324 positions in the SVG. |
 | [Select the right day on dense Observable Plot charts](examples/plot-daily-tip) | Anchor tips to measured dots and keep missing days selectable with a single pointer target per date. |
 | [Share a Shiki theme with Mantine JsonViewer](examples/mantine-shiki-json) | Read colors from the active JSON grammar and keep the preview tree interactive. |
 | [Apply Toasty migrations in a separate binary](examples/toasty-migration-command) | Run pending SQLite migrations once and check the applied and skipped counts on a second run. |
