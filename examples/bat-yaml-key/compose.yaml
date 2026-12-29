@@ -1,0 +1,16 @@
+services:
+  web:
+    image: "web:3" # pinned
+    # Kept in source order
+    environment:
+      REGION: ${REGION}
+      DEBUG: false
+      EMPTY: null
+    ports:
+      - target: 8080
+        published: "9000"
+      - target: 8081
+        published: "9001"
+  # This comment belongs to the next service
+  worker:
+    image: worker:1

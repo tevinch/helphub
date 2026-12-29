@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Preview a YAML subtree with bat](examples/bat-yaml-key) | Keep the key, source order, comments and literal placeholders in a Compose service. |
 | [Keep a D2 grid within the glob budget](examples/d2-grid-defaults) | Place the wildcard after explicit cell colors and check all 324 positions in the SVG. |
 | [Select the right day on dense Observable Plot charts](examples/plot-daily-tip) | Anchor tips to measured dots and keep missing days selectable with a single pointer target per date. |
 | [Share a Shiki theme with Mantine JsonViewer](examples/mantine-shiki-json) | Read colors from the active JSON grammar and keep the preview tree interactive. |
