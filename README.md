@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Follow Dufs logs without successful health checks](examples/dufs-health-log) | Filter the exact GET 200 stream on a Unix socket while keeping failed probes and access records visible. |
 | [Hide Colors in the BlockNote drag handle menu](examples/blocknote-color-menu) | Keep saved colors and other default actions while a setting controls the picker. |
 | [Count Clang locations in Neovim quickfix](examples/nvim-make-locations) | Keep carets and source excerpts with their diagnostics and restore the usual parser after each build. |
 | [Ship only WOFF2 fonts with BlockNote math](examples/blocknote-woff2) | Trim KaTeX fallback URLs before Vite copies the fonts and compare both builds. |
