@@ -1,0 +1,11 @@
+version = 1
+
+[[migrations]]
+id = 101
+name = "0000_notes.sql"
+snapshot_name = "0000_snapshot.toml"
+
+[[migrations]]
+id = 102
+name = "0001_title_index.sql"
+snapshot_name = "0001_snapshot.toml"
