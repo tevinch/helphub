@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Pick quarter hours beside Nuxt UI time fields](examples/nuxt-time-options) | Share typed times and popover choices with a bounded single field or a same-day range. |
 | [Keep notes and facet links in OpenRefine](examples/openrefine-project-notes) | Edit a project description in place and reopen a saved filtered view after a restart. |
 | [Follow Dufs logs without successful health checks](examples/dufs-health-log) | Filter the exact GET 200 stream on a Unix socket while keeping failed probes and access records visible. |
 | [Hide Colors in the BlockNote drag handle menu](examples/blocknote-color-menu) | Keep saved colors and other default actions while a setting controls the picker. |
