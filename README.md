@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Respect reduced motion in Cytoscape.js](examples/cytoscape-reduced-motion) | Apply one preference to grid layouts, queued node moves and the viewport. |
 | [Toggle picked and highlighted commands in fish history](examples/fzf-fish-previews) | Give either preview the full area and return the selected commands to the editable prompt. |
 | [Switch Tabulator colors without rebuilding CSS](examples/tabulator-theme-tokens) | Use cascade layers for header, row, hover and selection colors while keeping the compiled defaults. |
 | [Scope Hugo search to the current section](examples/hugo-section-search) | Use one partial across languages, filter grouped results by page metadata and paginate the matches. |
