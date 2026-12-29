@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Hide Colors in the BlockNote drag handle menu](examples/blocknote-color-menu) | Keep saved colors and other default actions while a setting controls the picker. |
 | [Count Clang locations in Neovim quickfix](examples/nvim-make-locations) | Keep carets and source excerpts with their diagnostics and restore the usual parser after each build. |
 | [Ship only WOFF2 fonts with BlockNote math](examples/blocknote-woff2) | Trim KaTeX fallback URLs before Vite copies the fonts and compare both builds. |
 | [Preview sqlite-utils inserts against a copy](examples/sqlite-insert-preview) | Check new columns, defaults and constraint failures before importing into an existing table. |
