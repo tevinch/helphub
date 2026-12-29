@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Reopen VisPy plots from one Python prompt](examples/vispy-repl-plots) | Give each figure a fresh Qt process while keeping data in your interpreter. |
 | [Pick quarter hours beside Nuxt UI time fields](examples/nuxt-time-options) | Share typed times and popover choices with a bounded single field or a same-day range. |
 | [Keep notes and facet links in OpenRefine](examples/openrefine-project-notes) | Edit a project description in place and reopen a saved filtered view after a restart. |
 | [Follow Dufs logs without successful health checks](examples/dufs-health-log) | Filter the exact GET 200 stream on a Unix socket while keeping failed probes and access records visible. |
