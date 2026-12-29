@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Clear a single column in a Bun update](examples/bun-null-column) | Write SQL NULL explicitly while retaining other assignments and leaving unrelated columns alone. |
 | [Route translation errors in TanStack Form v2](examples/tanstack-form-translations) | Show a summary for one multilingual editor and keep errors on individual fields elsewhere. |
 | [Enter partial dates with Mantine MaskInput](examples/mantine-date-masks) | Validate month and year fields and submit a complete ISO date. |
 | [Set MarkdownX columns per form](examples/markdownx-columns) | Keep the editor width local to one Django form while preserving its preview. |
