@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Toggle picked and highlighted commands in fish history](examples/fzf-fish-previews) | Give either preview the full area and return the selected commands to the editable prompt. |
 | [Switch Tabulator colors without rebuilding CSS](examples/tabulator-theme-tokens) | Use cascade layers for header, row, hover and selection colors while keeping the compiled defaults. |
 | [Scope Hugo search to the current section](examples/hugo-section-search) | Use one partial across languages, filter grouped results by page metadata and paginate the matches. |
 | [Reopen VisPy plots from one Python prompt](examples/vispy-repl-plots) | Give each figure a fresh Qt process while keeping data in your interpreter. |
