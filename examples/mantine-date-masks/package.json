@@ -1,0 +1,20 @@
+{
+  "name": "mantine-date-masks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test dates.test.mjs && vite build --logLevel error && node check.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@mantine/core": "9.9.2",
+    "@mantine/hooks": "9.9.2"
+  },
+  "devDependencies": {
+    "vite": "8.4.6",
+    "playwright": "1.66.1"
+  }
+}

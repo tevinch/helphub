@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Enter partial dates with Mantine MaskInput](examples/mantine-date-masks) | Validate month and year fields and submit a complete ISO date. |
 | [Set MarkdownX columns per form](examples/markdownx-columns) | Keep the editor width local to one Django form while preserving its preview. |
 | [Close a pdfmake table on each page in one layout](examples/pdfmake-page-borders) | Draw only the missing bottom rules while keeping the repeated header and original page breaks. |
 | [Keep multiline tracing messages and fields separate](examples/tracing-multiline-fields) | Indent diagnostics and give each structured field its own line. |
