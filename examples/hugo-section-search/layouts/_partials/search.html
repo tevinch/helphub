@@ -1,0 +1,11 @@
+{{ $section := .Section }}
+{{ with site.SearchClient }}
+<form data-client="{{ .RelPermalink }}" data-section="{{ $section }}">
+  <label>Search {{ $section }} <input type="search" required></label>
+  <button>Search</button>
+  <p role="status"></p>
+  <ol></ol>
+  <button type="button" hidden>More</button>
+</form>
+<script type="module" src="{{ "section.js" | relURL }}"></script>
+{{ end }}

@@ -1,0 +1,12 @@
+baseURL = 'https://example.org/'
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = true
+disableKinds = ['taxonomy', 'term', 'rss', 'sitemap']
+[languages.en]
+weight = 1
+[languages.fr]
+weight = 2
+[search]
+enable = true
+fragments = true
+facets = ['tags']
