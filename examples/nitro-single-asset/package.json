@@ -1,0 +1,17 @@
+{
+  "name": "nitro-single-asset",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nitro dev --host=127.0.0.1",
+    "build": "nitro build",
+    "test": "node check.mjs"
+  },
+  "dependencies": {
+    "nitro": "3.0.26122300",
+    "z3-solver": "5.5.0"
+  },
+  "devDependencies": {
+    "rolldown": "1.6.0"
+  }
+}

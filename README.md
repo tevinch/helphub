@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Serve a single package file with Nitro](examples/nitro-single-asset) | Expose one JavaScript file at the root in development and production while keeping the rest of the package private. |
 | [Preview a YAML subtree with bat](examples/bat-yaml-key) | Keep the key, source order, comments and literal placeholders in a Compose service. |
 | [Keep a D2 grid within the glob budget](examples/d2-grid-defaults) | Place the wildcard after explicit cell colors and check all 324 positions in the SVG. |
 | [Select the right day on dense Observable Plot charts](examples/plot-daily-tip) | Anchor tips to measured dots and keep missing days selectable with a single pointer target per date. |
