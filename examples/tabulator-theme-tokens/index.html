@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tabulator runtime colors</title>
+    <link rel="stylesheet" href="./theme.css">
+    <style>
+      body { margin: 3rem auto; padding: 0 1rem; max-width: 42rem; font: 1rem system-ui; }
+      button { padding: .4rem .8rem; font: inherit; }
+      #orders { margin-block: 1rem; }
+      [data-theme="night"] {
+        --tabulator-bg: #121e32;
+        --tabulator-border-color: #677f9b;
+        --tabulator-header-bg: #203250;
+        --tabulator-header-text: #d3e4fe;
+        --tabulator-header-hover-bg: color-mix(in srgb, var(--tabulator-header-bg), white 15%);
+        --tabulator-row-bg: #17263a;
+        --tabulator-row-alt-bg: #213047;
+        --tabulator-text-color: #ebf2f9;
+        --tabulator-row-hover-bg: #334967;
+        --tabulator-row-selected-bg: #255469;
+        --tabulator-row-selected-hover-bg: #326e84;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Open orders</h1>
+    <p>Sort a column and select a row. Switch colors without rebuilding the table.</p>
+    <button type="button" data-mode="stock">Original</button>
+    <button type="button" data-mode="night">Night</button>
+    <button type="button" data-mode="header">Change header only</button>
+    <div id="orders" data-colors></div>
+    <script src="./node_modules/tabulator-tables/dist/js/tabulator.min.js"></script>
+    <script>
+      const table = document.getElementById('orders')
+      new Tabulator(table, {
+        layout: 'fitColumns',
+        selectableRows: true,
+        columns: [
+          { title: 'Fruit', field: 'fruit' },
+          { title: 'Units', field: 'units', sorter: 'number' }
+        ],
+        data: [
+          { id: 1, fruit: 'Plums', units: 25 },
+          { id: 2, fruit: 'Apples', units: 12 },
+          { id: 3, fruit: 'Pears', units: 49 }
+        ]
+      })
+
+      for (const button of document.querySelectorAll('[data-mode]')) {
+        button.onclick = () => {
+          const mode = button.dataset.mode
+          table.toggleAttribute('data-colors', mode !== 'stock')
+          document.body.dataset.theme = mode
+          if (mode === 'header') {
+            table.style.setProperty('--tabulator-header-bg', '#ffdf94')
+          } else {
+            table.style.removeProperty('--tabulator-header-bg')
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

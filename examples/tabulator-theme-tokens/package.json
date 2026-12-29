@@ -1,0 +1,8 @@
+{
+  "name": "tabulator-theme-tokens",
+  "type": "module",
+  "private": true,
+  "scripts": { "test": "node check.mjs" },
+  "dependencies": { "tabulator-tables": "6.7.1" },
+  "devDependencies": { "playwright": "1.66.1" }
+}

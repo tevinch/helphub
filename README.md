@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Switch Tabulator colors without rebuilding CSS](examples/tabulator-theme-tokens) | Use cascade layers for header, row, hover and selection colors while keeping the compiled defaults. |
 | [Scope Hugo search to the current section](examples/hugo-section-search) | Use one partial across languages, filter grouped results by page metadata and paginate the matches. |
 | [Reopen VisPy plots from one Python prompt](examples/vispy-repl-plots) | Give each figure a fresh Qt process while keeping data in your interpreter. |
 | [Pick quarter hours beside Nuxt UI time fields](examples/nuxt-time-options) | Share typed times and popover choices with a bounded single field or a same-day range. |

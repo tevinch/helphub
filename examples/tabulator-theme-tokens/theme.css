@@ -1,0 +1,40 @@
+@import url("./node_modules/tabulator-tables/dist/css/tabulator.min.css") layer(grid);
+
+@layer grid-tokens {
+  :where(.tabulator[data-colors]) {
+    background-color: var(--tabulator-bg, revert-layer);
+    border-color: var(--tabulator-border-color, revert-layer);
+
+    & :where(.tabulator-header, .tabulator-col) {
+      background-color: var(--tabulator-header-bg, revert-layer);
+      color: var(--tabulator-header-text, revert-layer);
+    }
+    & :where(.tabulator-header, .tabulator-col, .tabulator-cell) {
+      border-color: var(--tabulator-border-color, revert-layer);
+    }
+    & :where(.tabulator-table) {
+      background-color: var(--tabulator-row-bg, revert-layer);
+      color: var(--tabulator-text-color, revert-layer);
+    }
+    & :where(.tabulator-row) {
+      background-color: var(--tabulator-row-bg, revert-layer);
+    }
+    & :where(.tabulator-row-even) {
+      background-color: var(--tabulator-row-alt-bg, revert-layer);
+    }
+    & :where(.tabulator-selected) {
+      background-color: var(--tabulator-row-selected-bg, revert-layer);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      & :where(.tabulator-col.tabulator-sortable.tabulator-col-sorter-element:hover) {
+        background-color: var(--tabulator-header-hover-bg, revert-layer);
+      }
+      & :where(.tabulator-row.tabulator-selectable:hover) {
+        background-color: var(--tabulator-row-hover-bg, revert-layer);
+      }
+      & :where(.tabulator-row.tabulator-selected:hover) {
+        background-color: var(--tabulator-row-selected-hover-bg, revert-layer);
+      }
+    }
+  }
+}
