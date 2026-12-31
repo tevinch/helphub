@@ -1,0 +1,17 @@
+{
+  "name": "survey-matrix-label-sort",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "survey-core": "3.6.0",
+    "survey-js-ui": "3.6.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "test": "vite build && node check.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1",
+    "vite": "8.4.6"
+  }
+}
