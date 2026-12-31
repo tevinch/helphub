@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Check for related rows in TanStack DB](examples/tanstack-live-exists) | Keep one live row per task and filter on two independent matches. |
 | [Respect reduced motion in Cytoscape.js](examples/cytoscape-reduced-motion) | Apply one preference to grid layouts, queued node moves and the viewport. |
 | [Toggle picked and highlighted commands in fish history](examples/fzf-fish-previews) | Give either preview the full area and return the selected commands to the editable prompt. |
 | [Switch Tabulator colors without rebuilding CSS](examples/tabulator-theme-tokens) | Use cascade layers for header, row, hover and selection colors while keeping the compiled defaults. |

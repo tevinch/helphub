@@ -1,0 +1,10 @@
+{
+  "name": "tanstack-live-exists",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsc --skipLibCheck --strict --noEmit --module NodeNext --target ES2022 check.ts && node check.ts"
+  },
+  "dependencies": { "@tanstack/db": "1.0.0-rc.1.10" },
+  "devDependencies": { "@types/node": "24.19.5", "typescript": "5.9.3" }
+}
