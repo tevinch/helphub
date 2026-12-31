@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Write a multiline Git history picker in Xonsh](examples/xonsh-git-browser) | Pass two argument lists to a single pipeline and open commits by their full IDs in fzf. |
 | [Fit a Keras classifier on SciPy CSR features](examples/keras-csr-classifier) | Keep feature batches sparse through fitting, prediction and cross-validation. |
 | [Match Markdown All in One links in Pandoc](examples/pandoc-markdown-toc) | Keep the editor’s TOC and check each link after a heading edit. |
 | [Sort SurveyJS matrix rows by answer labels](examples/survey-matrix-label-sort) | Compare tag box and checkbox text before paging without changing answer IDs. |
