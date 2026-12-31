@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Match Markdown All in One links in Pandoc](examples/pandoc-markdown-toc) | Keep the editor’s TOC and check each link after a heading edit. |
 | [Sort SurveyJS matrix rows by answer labels](examples/survey-matrix-label-sort) | Compare tag box and checkbox text before paging without changing answer IDs. |
 | [Export one Valibot union as oneOf](examples/exclusive-union) | Reuse the generated branches and leave overlapping unions alone. |
 | [Sort downloads by creation time in Oil](examples/oil-directory-sort) | Show recent files first in one directory and keep names in order in the other split. |
