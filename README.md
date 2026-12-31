@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Sort downloads by creation time in Oil](examples/oil-directory-sort) | Show recent files first in one directory and keep names in order in the other split. |
 | [Move and resize a selection in React-Grid-Layout](examples/rgl-group-move) | Drag several dashboard tiles together and keep their individual coordinates. |
 | [Read EditorConfig results before closing stdin](examples/editorconfig-pipe) | Keep one C process open and delimit even an empty set of properties. |
 | [Check for related rows in TanStack DB](examples/tanstack-live-exists) | Keep one live row per task and filter on two independent matches. |
