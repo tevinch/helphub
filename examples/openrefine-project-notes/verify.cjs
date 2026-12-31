@@ -36,6 +36,20 @@ async function suite() {
     page.on("pageerror",e=>console.log(e.message));
     const url = await create(page, "Sample notes");
     const other = await create(page, "Another project");
+    const project = new URL(url).searchParams.get("project");
+    const metadata = async () => (await page.request.get(api + "get-project-metadata", {
+      params:{project}
+    })).json();
+    const set = async (name, value) => {
+      const token = await (await page.request.get(api + "get-csrf-token")).json();
+      const response = await page.request.post(api + "set-project-metadata", {
+        params:{csrf_token:token.token}, form:{project, name, value}
+      });
+      assert.equal((await response.json()).code, "ok");
+    };
+    const existing = {revision:7, reference:{labels:["red","blue"], approved:false}};
+    await set("description", "Short summary");
+    await set("customMetadata", JSON.stringify(existing));
     const visit = async target => {
       await page.goto(target);
       await page.locator("table.data-table tbody tr").first().waitFor();
@@ -77,7 +91,7 @@ async function suite() {
     }
     const text = await open();
     assert.equal(await text.inputValue(), original);
-    const note = original + "\nFlagged after review — Oslo";
+    const note = original + "\n" + "Long note line\n".repeat(600) + "\nFlagged after review — Oslo";
     await text.fill(note);
     await click("Append current permalink");
     const value = await text.inputValue();
@@ -87,6 +101,9 @@ async function suite() {
     assert.equal(link.searchParams.get("project"), new URL(url).searchParams.get("project"));
     assert.equal(JSON.parse(link.searchParams.get("ui")).facets.length, 2);
     await save();
+    const saved = await metadata();
+    assert.equal(saved.description, "Short summary");
+    assert.deepEqual(saved.customMetadata, {...existing, projectNotes:value});
     await (await open()).fill("discard this edit");
     await click("Cancel");
     await visit(other);
@@ -94,6 +111,13 @@ async function suite() {
     await browser.close();
     browser = await launch();
     page = await browser.newPage();
+    const list = page.waitForResponse(r => r.url().includes("/get-all-project-metadata"));
+    await page.goto(origin + "/#open-project");
+    assert.equal((await (await list).json()).projects[project].customMetadata.projectNotes, value);
+    const row = page.locator("#tableBody tr").filter({hasText:"Sample notes"}).first();
+    await row.waitFor({timeout:6000});
+    assert.match(await row.innerText(), /Short summary/);
+    assert.doesNotMatch(await row.textContent(), /Long note line|Flagged after/);
     await visit(url);
     await shape(3);
     assert.equal(await (await open()).inputValue(), value);
@@ -111,10 +135,20 @@ async function suite() {
     page = first;
     await old.fill("conflicting change");
     await click("Save notes");
-    await page.getByText(/Description changed elsewhere/).waitFor();
+    await page.getByText(/Metadata changed elsewhere/).waitFor();
     await click("Cancel");
     assert.equal(await (await open()).inputValue(), value + "Updated in another tab");
-    console.log("Passed: two projects, existing text, cancel, browser restart, two facets, flag and stale edit");
+    const later = {...existing, revision:8, projectNotes:value + "Updated in another tab"};
+    await set("customMetadata", JSON.stringify(later));
+    await click("Save notes");
+    await page.getByText(/Metadata changed elsewhere/).waitFor();
+    assert.deepEqual((await metadata()).customMetadata, later);
+    await click("Cancel");
+    await (await open()).fill("");
+    await save();
+    assert.deepEqual((await metadata()).customMetadata, {...later, projectNotes:""});
+    assert.equal((await metadata()).description, "Short summary");
+    console.log("Passed: list, description, nested metadata, cancel, restart, facets, flag, isolation, conflicts and clearing");
   } finally { await browser.close(); }
 }
 suite().catch(error => {console.error(error); process.exitCode = 1;});

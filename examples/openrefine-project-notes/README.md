@@ -2,7 +2,9 @@
 
 Open **Notes** beside **Permalink** on a project. Write why you flagged those rows, choose **Append current permalink**, then **Save notes**. Next time, open Notes and copy the saved URL into the address bar to restore the filters.
 
-This small [OpenRefine extension](https://openrefine.org/docs/technical-reference/writing-extensions) edits the same **description** you see under **About**. Keep any text you still need. Removing the extension leaves the description in place.
+This small [OpenRefine extension](https://openrefine.org/docs/technical-reference/writing-extensions) stores text in a separate field, `customMetadata.projectNotes`. The Open Project table still shows your original Description. It fetches the custom metadata too, so large notes can still add to the response size.
+
+If you used the earlier version, replace the module while OpenRefine is stopped, restart and refresh the page. Copy any notes you want to keep from Description to Notes. Check the saved text before shortening Description yourself. The extension never moves or deletes the old text.
 
 ## Install on 3.10.1
 
@@ -14,8 +16,8 @@ This small [OpenRefine extension](https://openrefine.org/docs/technical-referenc
 
 - The button uses OpenRefine's built-in permalink for the current facet settings. It captures them **when you press the button**. There is no automatic log of edits. A link re-applies those filters to current data, so changed data can give a different result.
 - The URL includes a local server address, project ID and filter values. It may stop working if the project moves. The notes travel with project metadata. Leave out sensitive information and check notes before sharing projects.
-- Two tabs can edit the same description. The editor checks for a change just before saving and reads back the result. This check cannot prevent two simultaneous writes. Use one editor at a time. If a save is uncertain, copy the draft before closing.
-- The example uses the 3.10.1 project toolbar, metadata commands and permalink function. Check those integration points again after an upgrade.
+- OpenRefine writes the whole Custom Metadata object. The editor preserves other keys and checks for changes to the object just before saving. It reads the note back to confirm the write. This check cannot prevent two simultaneous writes. Use one editor at a time. If a save is uncertain, copy the draft before closing.
+- The example uses the 3.10.1 project toolbar, metadata commands and permalink function. Use a recent browser with JSON reviver source support. If a number would change representation or an existing projectNotes value is not text, the editor refuses to open. Check these integration points again after an upgrade.
 
 ## Reproduce the browser check
 
@@ -27,7 +29,7 @@ npx playwright install chromium
 NOTES_TEST_PORT=3333 node verify.cjs
 ```
 
-The check flags Oslo, filters first by team and then by city, adds a note after existing text and restarts Chromium. Opening the stored link must show the one flagged Oslo row. It also checks a canceled change, a separate project and a conflicting edit from another tab.
+The check flags Oslo, filters first by team and then by city, adds a note after existing text and restarts Chromium. Opening the stored link must show the one flagged Oslo row. It checks that a 600-line note stays out of the project list cells and that the short description and nested custom data survive. It also checks canceling, clearing, project isolation and conflicts with another note or metadata edit.
 
 ## Optional coffee
 

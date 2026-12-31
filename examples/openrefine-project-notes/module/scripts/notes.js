@@ -11,7 +11,7 @@ $(function () {
   box.setAttribute("aria-label", "Project notes");
   box.style.cssText = "width:min(680px,85vw); margin:auto; padding:1rem; border:1px solid #aaa";
   box.innerHTML = `
-    <label for="project-notes-content">Project description</label>
+    <label for="project-notes-content">Project notes</label>
     <p>Anyone with the project may read this text, including saved filters.</p>
     <textarea id="project-notes-content" rows="14"
       style="width:100%;box-sizing:border-box;padding:8px;line-height:1.4"></textarea>
@@ -29,11 +29,22 @@ $(function () {
     const response = await fetch("command/core/get-project-metadata?" +
       new URLSearchParams({project}), {cache: "no-store"});
     if (!response.ok) throw new Error("Project unavailable.");
-    const data = await response.json();
+    // The write command replaces the entire custom metadata map.
+    const data = JSON.parse(await response.text(), (key, value, context) => {
+      if (typeof value === "number" && context?.source !== JSON.stringify(value)) {
+        throw new Error("Cannot round-trip a number safely.");
+      }
+      return value;
+    });
     if (!data.name || data.code === "error" || data.status === "error") {
-      throw new Error("Cannot read the project description.");
+      throw new Error("Cannot read the project notes.");
     }
-    return data.description || "";
+    const meta = data.customMetadata;
+    if (!meta || typeof meta !== "object" || Array.isArray(meta) ||
+        (Object.hasOwn(meta, "projectNotes") && typeof meta.projectNotes !== "string")) {
+      throw new Error("Unexpected custom metadata.");
+    }
+    return meta;
   }
 
   button.onclick = async () => {
@@ -42,13 +53,13 @@ $(function () {
     project = theProject.id;
     try {
       original = await read();
-      text.value = original;
+      text.value = original.projectNotes ?? "";
       status.textContent = "";
       box.showModal();
       text.focus();
       text.setSelectionRange(text.value.length, text.value.length);
     } catch {
-      alert("Could not open the project description.");
+      alert("Cannot safely edit these notes. Check Custom Metadata and browser support.");
     } finally {
       button.disabled = false;
     }
@@ -70,14 +81,14 @@ $(function () {
     text.readOnly = append.disabled = cancel.disabled = save.disabled = true;
     status.textContent = "Saving…";
     try {
-      if (await read() !== original) {
-        status.textContent = "Description changed elsewhere. Copy your edits, cancel and reopen.";
+      if (JSON.stringify(await read()) !== JSON.stringify(original)) {
+        status.textContent = "Metadata changed elsewhere. Copy your edits, cancel and reopen.";
         return;
       }
       await new Promise((resolve, reject) => {
         const timer = setTimeout(reject, 15000);
         Refine.postCSRF("command/core/set-project-metadata",
-          {project, name: "description", value},
+          {project, name: "customMetadata", value: JSON.stringify({...original, projectNotes: value})},
           reply => {
             clearTimeout(timer);
             if (reply.code === "error") reject();
@@ -85,8 +96,8 @@ $(function () {
           }, "json", reject);
       });
       const stored = await read();
-      if (stored.replace(/\r\n/g, "\n") !== value) throw new Error();
-      theProject.metadata.description = stored;
+      if (stored.projectNotes.replace(/\r\n/g, "\n") !== value) throw new Error();
+      theProject.metadata.customMetadata = stored;
       box.close();
     } catch {
       status.textContent = "Save unconfirmed. Copy your edits before reopening to check.";

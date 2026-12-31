@@ -10,7 +10,7 @@ Runnable examples and focused guides for practical development questions. Each e
 | [Scope Hugo search to the current section](examples/hugo-section-search) | Use one partial across languages, filter grouped results by page metadata and paginate the matches. |
 | [Reopen VisPy plots from one Python prompt](examples/vispy-repl-plots) | Give each figure a fresh Qt process while keeping data in your interpreter. |
 | [Pick quarter hours beside Nuxt UI time fields](examples/nuxt-time-options) | Share typed times and popover choices with a bounded single field or a same-day range. |
-| [Keep notes and facet links in OpenRefine](examples/openrefine-project-notes) | Edit a project description in place and reopen a saved filtered view after a restart. |
+| [Keep notes and facet links in OpenRefine](examples/openrefine-project-notes) | Keep long notes out of the project list and restore a filtered view after a restart. |
 | [Follow Dufs logs without successful health checks](examples/dufs-health-log) | Filter the exact GET 200 stream on a Unix socket while keeping failed probes and access records visible. |
 | [Hide Colors in the BlockNote drag handle menu](examples/blocknote-color-menu) | Keep saved colors and other default actions while a setting controls the picker. |
 | [Count Clang locations in Neovim quickfix](examples/nvim-make-locations) | Keep carets and source excerpts with their diagnostics and restore the usual parser after each build. |
