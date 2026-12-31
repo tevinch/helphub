@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Read EditorConfig results before closing stdin](examples/editorconfig-pipe) | Keep one C process open and delimit even an empty set of properties. |
 | [Check for related rows in TanStack DB](examples/tanstack-live-exists) | Keep one live row per task and filter on two independent matches. |
 | [Respect reduced motion in Cytoscape.js](examples/cytoscape-reduced-motion) | Apply one preference to grid layouts, queued node moves and the viewport. |
 | [Toggle picked and highlighted commands in fish history](examples/fzf-fish-previews) | Give either preview the full area and return the selected commands to the editable prompt. |
