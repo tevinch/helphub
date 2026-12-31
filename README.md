@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Move open JupyterLab tabs by ID](examples/lab-live-tabs) | List pane positions and move the same editor relative to another tab. |
 | [Alias joined tables in polyglot-sql](examples/polyglot-join-aliases) | Set aliases on the table nodes and retain the original join conditions. |
 | [Show two shortcut choices in one Nuxt UI tooltip](examples/nuxt-shortcut-choices) | Group keycaps by chord and bind both shortcuts to the same editor command. |
 | [Write a multiline Git history picker in Xonsh](examples/xonsh-git-browser) | Pass two argument lists to a single pipeline and open commits by their full IDs in fzf. |
