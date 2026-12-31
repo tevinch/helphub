@@ -1,0 +1,10 @@
+body { font: 16px system-ui; margin: 24px; color: #203035 }
+label { margin-right: 18px }
+button, input { font: inherit }
+.react-grid-layout { width: 960px; background: #eef1ef }
+article { box-sizing: border-box; height: 100%; padding: 10px; border: 2px solid white; background: #c5e5ec; cursor: grab }
+.static article { background: #e1e3df; cursor: default }
+article input { display: block; width: 75%; margin-top: 4px }
+.group article { background: #a6e5c1 }
+.group { outline: 2px solid #126650 }
+pre { max-width: 960px; white-space: pre-wrap; overflow-wrap: anywhere }
