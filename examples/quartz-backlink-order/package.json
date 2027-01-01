@@ -1,0 +1,12 @@
+{
+  "name": "quartz-backlink-order",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node verify.mjs" },
+  "dependencies": { "parse5": "8.1.1" },
+  "devDependencies": {
+    "@quartz-community/backlinks": "1.0.4",
+    "preact": "10.29.8",
+    "preact-render-to-string": "6.8.4"
+  }
+}
