@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Keep a map visible under filled Lilaq contours](examples/lilaq-map-overlay) | Apply one opacity to the completed plot so overlapping bands do not hide the map. |
 | [Read a Tokio file into a custom allocator vector](examples/tokio-allocator-read) | Append bytes through EOF and reserve spare capacity in the caller’s vector. |
 | [Weight page titles separately in Hugo search](examples/hugo-fragment-weights) | Rank pages and fragments before grouping, with one YAML title per page. |
 | [Move open JupyterLab tabs by ID](examples/lab-live-tabs) | List pane positions and move the same editor relative to another tab. |
