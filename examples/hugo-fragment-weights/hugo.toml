@@ -1,0 +1,11 @@
+baseURL = 'https://example.org/'
+disableKinds = ['taxonomy', 'term', 'rss', 'sitemap']
+[search]
+enable = true
+fragments = true
+[search.fields]
+"params.searchTitle" = 10
+headings = 2
+content = 1
+description = 2
+keywords = 3

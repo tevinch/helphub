@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Weight page titles separately in Hugo search](examples/hugo-fragment-weights) | Rank pages and fragments before grouping, with one YAML title per page. |
 | [Move open JupyterLab tabs by ID](examples/lab-live-tabs) | List pane positions and move the same editor relative to another tab. |
 | [Alias joined tables in polyglot-sql](examples/polyglot-join-aliases) | Set aliases on the table nodes and retain the original join conditions. |
 | [Show two shortcut choices in one Nuxt UI tooltip](examples/nuxt-shortcut-choices) | Group keycaps by chord and bind both shortcuts to the same editor command. |

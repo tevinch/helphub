@@ -1,0 +1,29 @@
+<!doctype html>
+<title>Compare page and section matches</title>
+{{ with site.SearchClient }}
+<form data-client="{{ .RelPermalink }}">
+  <label>Search <input value="orchard" required></label>
+  <button>Search</button>
+</form>
+<ol></ol>
+<script type="module">
+  const form = document.querySelector("form");
+  const {createSearch} = await import(form.dataset.client);
+  const client = createSearch();
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const {results} = await client.search(form.querySelector("input").value);
+    const list = document.querySelector("ol");
+    list.replaceChildren();
+    for (const result of results) {
+      const link = document.createElement("a");
+      link.href = result.url;
+      link.textContent = result.title;
+      const row = document.createElement("li");
+      row.append(link, " " + result.score.toFixed(3));
+      list.append(row);
+    }
+  };
+  form.requestSubmit();
+</script>
+{{ end }}
