@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>VTable • status-aware row totals</title>
+<style>
+body { font: 16px system-ui; max-width: 900px; margin: 2rem auto; }
+#table { height: 390px; width: 100%; }
+button { padding: .5rem; }
+</style>
+<h1>Sales by region and quarter</h1>
+<p>Row summaries use valid sales. Column summaries, including intersections, use all sales.</p>
+<div id="table"></div>
+<button id="toggle">Toggle West between draft and valid</button>
+<button id="export">Download displayed matrix as JSON</button>
+<script src="node_modules/@visactor/vtable/dist/vtable.min.js"></script>
+<script src="pivot.js"></script>
+</html>

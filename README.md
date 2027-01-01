@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Filter displayed row totals in a VTable pivot](examples/vtable-row-status) | Use header roles to distinguish single-record subtotals from detail cells. |
 | [Show units in a Trackio report](examples/trackio-axis-units) | Share a labeled figure in the same run while preserving numeric metric keys. |
 | [Sort Quartz backlinks by title](examples/quartz-backlink-order) | Reorder the rendered backlink list after a build while preserving each original link. |
 | [Keep drafts in TanStack Form while filters live in an atom](examples/form-atom-draft) | Keep edits during submission and distinguish them from browser history updates. |
