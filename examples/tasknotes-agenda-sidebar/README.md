@@ -16,9 +16,11 @@ The example was checked on macOS with Obsidian 1.15.1 and TaskNotes 5.2.0 at rig
 
 ## Use the same layout in the main pane and sidebar
 
-For both panes, switch off **agenda-sidebar** and enable [agenda-rows.css](agenda-rows.css) instead. This version uses flat selectors for TaskNotes calendar task lists. On macOS with Obsidian 1.15.1 and TaskNotes 5.2.0, the same recurring 11:30–13:30 task showed its attachment and custom field below the time and controls in both panes. Windows has not been verified.
+For both panes, switch off **agenda-sidebar** and enable [agenda-rows.css](agenda-rows.css) instead. This version uses flat selectors for TaskNotes calendar task lists. On macOS with Obsidian 1.15.1 and TaskNotes 5.2.0, the same recurring 11:30–13:30 task showed its attachment and custom field below the time and controls in both panes. A [Windows user confirmed the layout](https://github.com/callumalpass/tasknotes/discussions/2664#discussioncomment-20307350) for both new and existing Markdown tasks.
 
-If enabling the snippet has no visible effect, temporarily add the rule below. An orange outline around the actual time means this selector matches the row. If the outline is missing, check that Obsidian lists and enables the `.css` file and whether the row is a Markdown task or an event from a calendar feed. Remove the diagnostic line after checking.
+After upgrading, try the same task at your usual sidebar width with the snippet off. If the time and badges still share a line with properties, re-enable **agenda-rows**. The [same user reported needing it on 5.3.0 and 5.3.1](https://github.com/callumalpass/tasknotes/discussions/2664#discussioncomment-20959250) even after updating the default views. This is a report from one setup.
+
+If enabling the snippet has no visible effect, temporarily add the rule below. An orange outline around the actual time means this selector matches the row. The layout can still work without this outline. If the layout is unchanged too, check that Obsidian lists and enables the `.css` file and whether the row is a Markdown task or an event from a calendar feed. Remove the diagnostic line after checking.
 
 ```css
 .tn-calendar-list-time { outline: 2px dashed orange !important; }
