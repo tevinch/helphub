@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@react-pdf/renderer": "4.9.2",
+    "react": "19.3.1",
+    "sharp": "0.35.6"
+  },
+  "name": "pdf-webp-assets",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node check.mjs"
+  }
+}
