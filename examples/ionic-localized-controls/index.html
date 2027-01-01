@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sheet and field controls</title>
+  <style>
+    section, main { padding: 1rem; }
+    button { min-width: 44px; min-height: 44px; padding: 0 12px; color: #fff; background: #184d71; border-radius: 6px; }
+    button:focus-visible { outline: 3px solid #bd6800; outline-offset: 2px; }
+    button[hidden] { display: none; }
+    button:disabled { opacity: .6; }
+    #resize { display: block; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <ion-app>
+    <main><button id="open" type="button">Open filters</button></main>
+    <ion-modal aria-label="Filters">
+      <section>
+        <button type="button" id="resize">Resize sheet</button>
+        <ion-input label="Filter" id="filter">
+          <button type="button" slot="end" id="clear" hidden>Clear</button>
+        </ion-input>
+        <p>Current filter: <output></output></p>
+        <button type="button" id="words">Change wording</button>
+        <button type="button" id="close">Close filters</button>
+      </section>
+    </ion-modal>
+  </ion-app>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "@ionic/core": "9.1.2",
+    "playwright": "1.66.1",
+    "vite": "8.4.6"
+  },
+  "name": "ionic-localized-controls",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vite build && node check.mjs",
+    "dev": "vite"
+  }
+}

@@ -4,6 +4,7 @@ Runnable examples and focused guides for practical development questions. Each e
 
 | Example or guide | Use it to |
 | --- | --- |
+| [Localize Ionic sheet and input buttons](examples/ionic-localized-controls) | Own the accessible names and keep sheet resizing, clearing and input focus working. |
 | [Keep project directories across Neovim directory changes](examples/nvim-keep-project) | Change the fallback directory and preserve active tab and window overrides. |
 | [Keep a map visible under filled Lilaq contours](examples/lilaq-map-overlay) | Apply one opacity to the completed plot so overlapping bands do not hide the map. |
 | [Read a Tokio file into a custom allocator vector](examples/tokio-allocator-read) | Append bytes through EOF and reserve spare capacity in the caller’s vector. |
