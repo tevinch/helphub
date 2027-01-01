@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@tanstack/form-core": "1.33.6",
+    "@tanstack/store": "0.11.3"
+  },
+  "name": "form-atom-draft",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node check.mjs"
+  }
+}
